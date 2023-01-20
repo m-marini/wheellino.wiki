@@ -48,4 +48,4 @@ The signal is sent when an error occours in the robot.
 The text contains the description of error
 
 ---
-_Version 0.3.1_
+_Release 0.3.1_
