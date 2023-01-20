@@ -73,8 +73,11 @@ cm <lx1> <ly1> <lx2> <ly2> <rx1> <ry1> <rx2> <ry2>
 Configures the motor power correction function.
 
 The values of `lx1` and `rx1` should be in range -254 .. -1
+
 The values of `ly1` and `ry1` should be in range -255 .. 0
+
 The values of `lx2` and `rx2` should be in range 1 ... 254
+
 The values of `ly2` and `ry2` should be in range 0 ... 255
 
 Default:
@@ -90,10 +93,15 @@ cc <powerK> <signalK> <ppsK> <moveRotThreshold> <minRotRange> <maxRotRange>
 Configures the motion controller.
 
 The value of `powerK` should be in range -255 ... 255
+
 The value of `signalK` should be in range -255 ... 255
+
 The value of `ppsK` should be in range -255 ... 255
+
 The value of `moveRotThreshold` should be in range 0 ... 180
+
 The value of `minRotRange` should be in range 0 ... 180
+
 The value of `maxRotRange` should be in range 0 ... 180
 
 Default:
