@@ -92,11 +92,11 @@ cc <powerK> <signalK> <ppsK> <moveRotThreshold> <minRotRange> <maxRotRange>
 ```
 Configures the motion controller.
 
-The value of `powerK` should be in range -255 ... 255
+The value of `powerK` should be in range -32767 ... 32768
 
-The value of `signalK` should be in range -255 ... 255
+The value of `signalK` should be in range -32767 ... 32768
 
-The value of `ppsK` should be in range -255 ... 255
+The value of `ppsK` should be in range -32767 ... 32768
 
 The value of `moveRotThreshold` should be in range 0 ... 180
 
@@ -112,17 +112,17 @@ cc 230 464 -464 30 3 30
 ## Configuration motion sensors
 
 ```
-cs <ld> <rd>
+cs <time>
 ```
 Configures the low pass filter of motion sensor
 
-The `ld` and `rd` should be greater than 0.
+The `time` should be in 1 ... 10000 range.
 
-They express the decay factor of left and right filters in (1/ms).
+It expresses the decay time factor of low pass filters (ms).
 
 Defaults:
 ```
-cs 0.00333 0.00333
+cs 300
 ```
 ---
-_Release 0.3.1_
+_Release 0.3.2_
