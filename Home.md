@@ -1,5 +1,3 @@
-# Home
-
 Wheelly is a wheels robot.
 
 The robot consits of
