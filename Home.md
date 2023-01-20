@@ -15,26 +15,6 @@ The robot consits of
 - 8 x microswitch contact sensors
 - Arduino UNO main controller board
 
-The Ardunio controller is driving all the units to allow the robot to collect the sensor data, compute the position relative the initial state, drive the proxcimity sensor direction, drive the robot for a specific direction and speed by feeding back from gyroscpe and speed sensors and comunicate with remote server via wifi sending status and receiving commands.
-## Datasheet
-
-### Geometry 
-
-- Track (distance between wheels): 136 mm
-- Wheel diameter: 67 mm
-- Wheel sensor pulses per root: 40
-- Distance per pulse: 5.3 mm
-- Direction rotation per pulse: 2.2 DEG
-
-### Dinamics
-
-- Wheel idle speed (pulses per second): 60 pps
-- Wheel speed at full load (pulses per second): 20 pps
-- Max wheel speed at full load at 12V power supply (pulses per second): 20 pps
-- Linear idle speed: 0.318 m/s
-- Linear speed at full load: 0.106 m/s
-- Max direction angular idle speed: 264 DEG/s
-- Max direction angular speed at full load: 88 DEG/s
-
+The Ardunio controller is driving all the units to allow the robot to collect the sensor data, compute the position relative the initial state, drive the proximity sensor direction, drive the robot for a specific direction and speed by feeding back from gyroscpe and speed sensors and comunicate with remote server via wifi sending status and receiving commands.
 ---
 _Release 0.3.1_
