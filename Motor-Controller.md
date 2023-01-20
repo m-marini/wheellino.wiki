@@ -17,3 +17,5 @@ The $K_s$ and $K_\omega$ should be the ratio between max power and max speed:
 $-K_\omega = K_\omega \approx \frac{P_{max}}{\omega_{max}}$.
 
 The $K_p$ adds the integration function of the power over the time and should be less or equal 1.
+---
+_Revision 0.3.1_
