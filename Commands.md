@@ -32,7 +32,7 @@ sc 0
 ```
 Moves the proximity to the ahead
 
-# Move robot command
+## Move robot command
 
 ```
 mv <DEG> <PPS>
@@ -65,3 +65,12 @@ Rotates the robot to 0 DEG.
 mv -180 -5
 ```
 Moves the robot backward the -180 DEG direction at 5 pps
+
+## Reset the robot
+
+```
+rs
+```
+
+Reset the robot setting the offset direction to the current robot direction
+
