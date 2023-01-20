@@ -1,3 +1,5 @@
+# Home
+
 Wheelly is a wheels robot.
 
 The robot consits of
@@ -16,5 +18,6 @@ The robot consits of
 - Arduino UNO main controller board
 
 The Ardunio controller is driving all the units to allow the robot to collect the sensor data, compute the position relative the initial state, drive the proximity sensor direction, drive the robot for a specific direction and speed by feeding back from gyroscpe and speed sensors and comunicate with remote server via wifi sending status and receiving commands.
+
 ---
 _Release 0.3.1_
