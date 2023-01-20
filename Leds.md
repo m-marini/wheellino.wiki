@@ -20,3 +20,5 @@ The wheelly status led flashes depending on the robot state:
 - Fast blinking red when there are a full blocking obstacles
 - Blinking cyan when there is a non-blocking obstacle near front
 - Blinking magenta when there is a non-blocking obstacle in the very near front
+---
+_Since revision 0.3.1_
