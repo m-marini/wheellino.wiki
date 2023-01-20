@@ -4,7 +4,7 @@
 st <ts> <x> <y> <dir> <sensorDir> <echoTime> <lpps> <rpps> <frontSignals> <rearSignals> <powerSupplySignal> <canMoveForwad> <canMoveBackward> <halt> <reqestedDir> <reqestedSpeed> <requestedSensorDir>
 ```
 
-The status of robot
+The status of robot is sent every proxy sensor signal available (about 50 ms).
 
 |             Signal |   Unit |        Range | Description |
 |-------------------:|-------:|-------------:|-------------|
@@ -26,3 +26,23 @@ The status of robot
 |     requestedSpeed |    pps |   -20 ... 20 | the requested command robot speed |
 | requestedSensorDir |    DEG |   -90 ... 90 | the requested command proxy sensor direction |
 
+## Statistics
+
+```
+cs <ts> <tps>
+```
+The transition statistics is sent about every 10 seconds and contain the transitions per second performance.
+
+| Signal |   Unit | Range | Description |
+|-------:|-------:|------:|-------------|
+|     ts |     ms |   >=0 | the message local timestamp |
+|    tps |    tps |   >=0 | the transitions per second |
+
+## Error messages
+
+```
+!! <text>
+```
+The signal is sent when an error occours in the robot.
+
+The text contains the description of error
