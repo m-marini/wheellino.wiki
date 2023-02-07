@@ -124,6 +124,22 @@ Defaults:
 ```
 cs 300
 ```
+## Configuration of max angular velocity
+
+```
+cr <pps>
+```
+Configures the maximum angular velocity of robot rotation.
+
+The `pps` should be in 0 ... 20 range.
+
+It expresses the maximum motor speed (pps) during rotation.
+
+Defaults:
+```
+cr 10
+```
+
 
 ## Configuration of contact sensors
 
@@ -142,4 +158,4 @@ ct 160 160
 ```
 
 ---
-_Release 0.4.0_
+_Release 0.4.1_
