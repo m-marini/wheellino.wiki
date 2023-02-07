@@ -64,7 +64,7 @@ rs
 ```
 Resets the robot setting the offset direction to the current robot direction
 
-## Configuration motor
+## Configuration of motor controller
 
 ```
 cm <lx1> <ly1> <lx2> <ly2> <rx1> <ry1> <rx2> <ry2>
@@ -85,7 +85,7 @@ Default:
 cm -127 -127 127 127 -127 -127 127 127
 ```
 
-## Configuration controller
+## Configuration of motion controller
 
 ```
 cc <powerK> <signalK> <ppsK> <moveRotThreshold> <minRotRange> <maxRotRange>
@@ -109,7 +109,7 @@ Default:
 cc 230 464 -464 30 3 30
 ```
 
-## Configuration motion sensors
+## Configuration of motion sensors
 
 ```
 cs <time>
@@ -124,5 +124,22 @@ Defaults:
 ```
 cs 300
 ```
+
+## Configuration of contact sensors
+
+```
+ct <frontThreshold> <rearThreshold>
+```
+Configures the threshold of contact sensors
+
+The `frontThreshold` and `rearThreshold` should be in 0 ... 1023 range.
+
+They express the threshold values of the contact signals above which the robot signals the obstacle status
+
+Defaults:
+```
+ct 160 160
+```
+
 ---
-_Release 0.3.2_
+_Release 0.4.0_
