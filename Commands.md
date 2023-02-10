@@ -67,46 +67,44 @@ Resets the robot setting the offset direction to the current robot direction
 ## Configuration of motor controller
 
 ```
-cm <lx1> <ly1> <lx2> <ly2> <rx1> <ry1> <rx2> <ry2>
+cl <nu> <p0Forward> <p1Forward> <muForward> <hForward> <p0Backward> <p1Backward> <muBackward> <hBackward>
+cr <nu> <p0Forward> <p1Forward> <muForward> <hForward> <p0Backward> <p1Backward> <muBackward> <hBackward>
 ```
 
-Configures the motor power correction function.
+Configures the left `cl` or right `cr` motor controller
 
-The values of `lx1` and `rx1` should be in range -254 .. -1
+The values of `nu` should be in range 0 ... 256
 
-The values of `ly1` and `ry1` should be in range -255 .. 0
+The values of `p0Forward`, `p1Forward` should be in range 0 ... 255
+The values of `p0Backward`, `p1Backword` should be in range -255 ... 0
 
-The values of `lx2` and `rx2` should be in range 1 ... 254
-
-The values of `ly2` and `ry2` should be in range 0 ... 255
+The values of `muForward`, `hForward`, `muBackward` and `hBackward`should be in range 0 ... 16383
 
 Default:
 ```
-cm -127 -127 127 127 -127 -127 127 127
+cl 256 6 40 774 744 -6 -40 774 774 
+cr 256 6 40 774 744 -6 -40 774 774 
 ```
 
 ## Configuration of motion controller
 
 ```
-cc <powerK> <signalK> <ppsK> <moveRotThreshold> <minRotRange> <maxRotRange>
+cc <moveRotThreshold> <minRotRange> <maxRotRange> <maxRotPps>
 ```
 Configures the motion controller.
 
-The value of `powerK` should be in range -32767 ... 32768
+The value of `moveRotThreshold` should be in range 0 ... 180, it expresses the threshold of
+the direction difference under which the robot moves forward.
 
-The value of `signalK` should be in range -32767 ... 32768
+The value of `minRotRange` should be in range 0 ... 180, it expresses the threshold of direction difference under wich the robot does not turn.
 
-The value of `ppsK` should be in range -32767 ... 32768
+The value of `maxRotRange` should be in range 0 ... 180, it expresses the direction difference above which the robot turn to the maximum angular speed.
 
-The value of `moveRotThreshold` should be in range 0 ... 180
-
-The value of `minRotRange` should be in range 0 ... 180
-
-The value of `maxRotRange` should be in range 0 ... 180
+The value of `maxRotPos` should be in range 1 ... 20, it expresses the maximum motor speed (pps) during rotation.
 
 Default:
 ```
-cc 230 464 -464 30 3 30
+cc 30 3 30 10
 ```
 
 ## Configuration of motion sensors
@@ -124,22 +122,6 @@ Defaults:
 ```
 cs 300
 ```
-## Configuration of max angular velocity
-
-```
-cr <pps>
-```
-Configures the maximum angular velocity of robot rotation.
-
-The `pps` should be in 0 ... 20 range.
-
-It expresses the maximum motor speed (pps) during rotation.
-
-Defaults:
-```
-cr 10
-```
-
 
 ## Configuration of contact sensors
 
@@ -158,4 +140,4 @@ ct 160 160
 ```
 
 ---
-_Release 0.4.1_
+_Release 0.5.0_
