@@ -46,5 +46,9 @@ Where
 
 $\mu_D = \frac{P_2 - P_0}{\omega_2}$
 
+### Inverse movement
+
+The same principle applies for movement in the opposite direction bearing in mind that the parameters could be different due to the asymmetry of the robot physics
+
 ---
 _Revision 0.5.0_
