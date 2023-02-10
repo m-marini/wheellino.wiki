@@ -71,7 +71,7 @@ cl <nu> <p0Forward> <p1Forward> <muForward> <hForward> <p0Backward> <p1Backward>
 cr <nu> <p0Forward> <p1Forward> <muForward> <hForward> <p0Backward> <p1Backward> <muBackward> <hBackward>
 ```
 
-Configures the left `cl` or right `cr` motor controller
+Configures the left `cl` or right `cr` motor controller.
 
 The values of `nu` should be in range 0 ... 256
 
@@ -79,6 +79,8 @@ The values of `p0Forward`, `p1Forward` should be in range 0 ... 255
 The values of `p0Backward`, `p1Backword` should be in range -255 ... 0
 
 The values of `muForward`, `hForward`, `muBackward` and `hBackward`should be in range 0 ... 16383
+
+See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controller)
 
 Default:
 ```
