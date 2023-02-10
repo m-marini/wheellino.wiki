@@ -2,7 +2,7 @@ The motor controller provides power supply to the motor to keep the speed at des
 
 By measuring the speed for a given power output we obtain the function shown in the figure.
 
-![Speed y power](https://someurl)
+![Speed y power](Speed-by-power.png)
 
 We can see that starting from a stationary robot, by increasing the power, the robot moves only when the power exceeds the $P_1$ threshold and overcomes stiction up to the maximum speed $\omega_2$ corresponding to the maximum power $P_2$.
 
