@@ -22,4 +22,4 @@ The wheelly status led flashes depending on the robot state:
 - Blinking magenta when there is a non-blocking obstacle in the very near front
 
 ---
-_revision 0.3.1_
+_Release 0.3.1_
