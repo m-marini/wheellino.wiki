@@ -1,6 +1,14 @@
 The motor controller provides power supply to the motor to keep the speed at desired value.
 
-We have to distinguish two engine control situations.
+By measuring the speed for a given power output we obtain the function shown in the figure.
+
+![Speed y power](https://someurl)
+
+We can see that starting from a stationary robot, by increasing the power, the robot moves only when the power exceeds the $P_1$ threshold and overcomes stiction up to the maximum speed $\omega_2$ corresponding to the maximum power $P_2$.
+
+On the other hand, when we start from the moving robot and decrease the power, the robot stops when the power drops below the $P_0$ threshold due to the effect of dynamic friction.
+
+So we have to distinguish two engine control situations.
 
 ### Stationary robot
 
@@ -12,7 +20,7 @@ $P(t) = x(t) \cdot \mu_S + P_1$
 
 Where
 
-$\mu_s = \frac{P_2 - P_1}{x_2}$
+$\mu_s = \frac{P_2 - P_1}{\omega_2}$
 
 Introducing the feedback and integration control factors we get
 
@@ -36,7 +44,7 @@ $P(t+\Delta t) = \max(\nu_D \cdot (P(t) - P_0) + P_0 + \mu_D \cdot x(t) - h_D \c
 
 Where
 
-$\mu_D = \frac{P_2 - P_0}{x_2}$
+$\mu_D = \frac{P_2 - P_0}{\omega_2}$
 
 ---
 _Revision 0.5.0_
