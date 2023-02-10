@@ -50,5 +50,15 @@ $\mu_D = \frac{P_2 - P_0}{\omega_2}$
 
 The same principle applies for movement in the opposite direction bearing in mind that the parameters could be different due to the asymmetry of the robot physics
 
+### Implementation
+
+The implementation takes place through numerical calculation with integers therefore we must use some scaling factor $s = 256$.
+
+$P(t+\Delta t) = \max(\frac{\nu_S \cdot (P(t) - P_1) + P_1 + \mu_S \cdot x(t) - h_D \cdot \omega(t)}{s}, P_1)$
+
+So $\nu_S$ is in range 0 ... s,
+
+$\mu_S = s \cdot \frac{P_2 - P_1}{\omega_2}$
+
 ---
 _Revision 0.5.0_
