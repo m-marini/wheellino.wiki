@@ -57,4 +57,4 @@ So $\nu$ is in range 0 ... s,
 $\mu = s \cdot \frac{P_2 - P_0}{\omega_2}$
 
 ---
-_Revision 0.5.0_
+_Release 0.5.0_
