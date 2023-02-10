@@ -155,7 +155,7 @@ ck <originateTimestamp > <receiveTimestamp> <transmitTimestamp>
 
 The `receiveTimestamp` and `transmitTimestamp` are the local robot timestamp when command received and transmitted back.
 
-By measuring the instant of receipt of the response it is possible to estimate the latency period due to the communication and therefore synchronize the clocks
+By measuring the instant of receipt of the response `destinationTimestamp` it is possible to estimate the latency period due to the communication and therefore synchronize the clocks
 
 ```
 latency = (destinationTimestamp - originateTimestamp - transmitTimestamp + receiveTimestamp + 1) / 2
