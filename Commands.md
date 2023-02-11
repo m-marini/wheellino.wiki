@@ -84,8 +84,8 @@ See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controll
 
 Default:
 ```
-cl 256 6 40 774 744 -6 -40 774 774 
-cr 256 6 40 774 744 -6 -40 774 774 
+cl 240 27 73 284 284 -27 -73 284 284
+cr 240 27 73 284 284 -27 -73 284 284
 ```
 
 ## Configuration of motion controller
