@@ -14,47 +14,38 @@ So we have to distinguish two engine control situations.
 
 When the robot is stopped, the power to be delivered must overcome the stiction, therefore it must be greater than $P_1$.
 
-So assuming that at instant $t$, $P(t)$ is the power supplied, $x(t)$ the requested speed,
-
-$P(t) = \max(\mu \cdot x(t) + P_0, P_1)$
-
-Where
-
-$\mu = \frac{P_2 - P_0}{\omega_2}$
-
-Introducing the feedback and integration control factors we get
-
-$P(t+\Delta t) = \max(\nu \cdot P(t) + (1 - \nu) \cdot P_0 + \mu \cdot x(t) - h \cdot \omega(t), P_1)$
-
-$P(t+\Delta t) = \max(\nu_S \cdot (P(t) - P_0) + P_0 + \mu \cdot x(t) - h \cdot \omega(t), P_1)$
-
-Where $\omega(t)$ is the measured speed.
-
-The $\nu$ is the integration factor in 0 ... 1 range, 0 applies no integration and 1 applies full integration.
-
-The $h$ is the feedback factor and should be equals to $\mu$, 0 results as no feedback.
-
 ### Moving robot
 
-When the robot is moving, the power to be delivered must overcome the dinamic friction.
+When the robot is moving, the power to be delivered must overcome the dinamic friction, therefore it must be greater than $P_0$..
 
-So as previous case we get
+### Feedback, integration, ABS factors
 
-$P(t+\Delta t) = \max(\nu \cdot (P(t) - P_0) + P_0 + \mu \cdot x(t) - h \cdot \omega(t), P_0)$
+The power control takes place with a feedback system from the measured speed.
+
+The power is increased at a speed proportional to the difference between the requested speed and the actual speed.
+
+To avoid too high accelerations which would make the wheels slip, speed variation is limited to a maximum value $Ax$.
+
+We get
+
+$\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \Delta t$
+
+$P(t + \Delta t) = \max(P(t) + \Delta P(t), P_{th})$
+
+- $\omega(t)$ is the measured speed,
+- $\mu$ is the sensitivity factor,
+- $A_x$ is the maximum power increment speed
+- $P_{th}$ is the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
 
 ### Inverse movement
 
-The same principle applies for movement in the opposite direction bearing in mind that the parameters $P_0, P_1, \mu, h$ could be different due to the asymmetry of the robot physics
+The same principle applies for movement in the opposite direction bearing in mind that the parameters $P_0, P_1, \mu$ could be different due to the asymmetry of the robot physics.
 
 ### Implementation
 
 The implementation takes place through numerical calculation with integers therefore we must use some scaling factor $s = 256$.
 
-$P(t+\Delta t) = \max(\frac{\nu \cdot (P(t) - P_0) + P_0 + \mu \cdot x(t) - h \cdot \omega(t)}{s}, \dots)$
-
-So $\nu$ is in range 0 ... s,
-
-$\mu = s \cdot \frac{P_2 - P_0}{\omega_2}$
+$\Delta P(t) = \min(\frac{\mu \cdot (x(t) - \omega(t)}{s}), A_x) \cdot \Delta t$
 
 ---
 _Release 0.5.0_
