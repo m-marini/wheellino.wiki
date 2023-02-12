@@ -120,7 +120,7 @@ The `time` should be in 1 ... 10000 range.
 
 It expresses the decay time factor of low pass filters (ms).
 
-See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Sensor)
+See [Motor Sensor](https://github.com/m-marini/wheellino/wiki/Motor-Sensor)
 
 Defaults:
 ```
