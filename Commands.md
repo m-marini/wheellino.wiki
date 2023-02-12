@@ -67,8 +67,8 @@ Resets the robot setting the offset direction to the current robot direction
 ## Configuration of motor controller
 
 ```
-cl <p0Forward> <p1Forward> <muForward> <p0Backward> <p1Backward> <muBackward> <Ax>
-cl <p0Forward> <p1Forward> <muForward> <p0Backward> <p1Backward> <muBackward> <Ax>
+cl <muForward> <muBackward> <ax> <p0Forward> <p1Forward> <p0Backward> <p1Backward> 
+cr <muForward> <muBackward> <ax> <p0Forward> <p1Forward> <p0Backward> <p1Backward> 
 ```
 
 Configures the left `cl` or right `cr` motor controller.
@@ -78,14 +78,14 @@ The values of `p0Backward`, `p1Backword` should be in range -255 ... 0
 
 The values of `muForward`, `muBackward` should be in range 0 ... 16383 (default 64 = 6.4 mU/pps/s)
 
-The value of `Ax` should be in range 0 ... 16383 (default 1270 ~= 127 U/s)
+The value of `ax` should be in range 0 ... 16383 (default 1270 ~= 127 U/s)
 
 See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controller)
 
 Default:
 ```
-cl 27 73 64 -27 -73 64 1270
-cr 27 73 64 -27 -73 64 1270
+cl 64 64 1270 27 73 -27 -73
+cr 64 64 1270 27 73 -27 -73
 ```
 
 ## Configuration of motion controller
