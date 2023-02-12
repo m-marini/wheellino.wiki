@@ -45,7 +45,7 @@ The same principle applies for movement in the opposite direction bearing in min
 
 The implementation takes place through numerical calculation with integers therefore we must use some scaling factor $s = 256$.
 
-$\Delta P(t) = \min(\frac{\mu \cdot (x(t) - \omega(t)}{s}), A_x) \cdot \Delta t$
+$\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \frac{\Delta t}{s}$
 
 ---
 _Release 0.5.0_
