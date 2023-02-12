@@ -43,7 +43,7 @@ The same principle applies for movement in the opposite direction bearing in min
 
 ### Implementation
 
-The implementation takes place through numerical calculation with long integers therefore we must use some scaling factosr $s = 10000$.
+The implementation takes place through numerical calculation with long integers therefore we must use some scaling factor $s = 10000$.
 
 $\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \frac{\Delta t}{s}$
 
