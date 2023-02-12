@@ -76,9 +76,9 @@ Configures the left `cl` or right `cr` motor controller.
 The values of `p0Forward`, `p1Forward` should be in range 0 ... 255
 The values of `p0Backward`, `p1Backword` should be in range -255 ... 0
 
-The values of `muForward`, `muBackward` should be in range 0 ... 16383
+The values of `muForward`, `muBackward` should be in range 0 ... 16383 (default 
 
-The value of `Ax` should be in range 0 ... 16383
+The value of `Ax` should be in range 0 ... 16383 (default 33 ~= 129 U/s)
 
 See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controller)
 
