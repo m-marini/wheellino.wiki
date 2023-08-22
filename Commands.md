@@ -127,18 +127,18 @@ Defaults:
 cs 300
 ```
 
-## Configuration of contact sensors
+## ~~Configuration of contact sensors~~ (no more available from 0.6.0)
 
 ```
 ct <frontThreshold> <rearThreshold>
 ```
-Configures the threshold of contact sensors
+~~Configures the threshold of contact sensors~~
 
-The `frontThreshold` and `rearThreshold` should be in 0 ... 1023 range.
+~~The `frontThreshold` and `rearThreshold` should be in 0 ... 1023 range.~~
 
-They express the threshold values of the contact signals above which the robot signals the obstacle status
+~~They express the threshold values of the contact signals above which the ro~~bot signals the obstacle status~~
 
-Defaults:
+~~Defaults:~~
 ```
 ct 160 160
 ```
@@ -164,4 +164,4 @@ latency = (destinationTimestamp - originateTimestamp - transmitTimestamp + recei
 ```
 
 ---
-_Release 0.5.0_
+_Release 0.6.0_
