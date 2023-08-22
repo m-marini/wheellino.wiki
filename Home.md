@@ -17,7 +17,7 @@ The robot consits of
 
 The ESP32 controller is driving all the units to allow the robot to collect the sensor data, compute the position relative the initial state, drive the proximity sensor direction, drive the robot for a specific direction and speed by feeding back from gyroscpe and speed sensors and comunicate with remote server via wifi sending status and receiving commands.
 
-![Wheelly](Wheelly-1.jpg)
+![Wheelly](Wheelly.1.jpg)
 
 ---
 _Release 0.6.0_
