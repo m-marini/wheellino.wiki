@@ -100,3 +100,5 @@
 ![Wheelly](Wheelly32-3.jpg)
 ![Wheelly](Wheelly32-4.jpg)
 
+---
+_Release 0.6.0_
