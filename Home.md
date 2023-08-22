@@ -11,6 +11,7 @@ The robot consits of
 - MPU6050 gyroscope module
 - SG90 Microservo
 - SR04 Ultrasonic proximity sensor
+- LCD display
 - 6 x microswitch contact sensors
 - ESP32 main controller board
 
