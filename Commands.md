@@ -127,6 +127,22 @@ Defaults:
 cs 300
 ```
 
+## Configuration of intervals
+
+```
+ci <send_interval> <scan_interval>
+```
+Configures the send interval and scan interval
+
+The `send_interval` and `scan_interval` should be in 1 ... 60000 range.
+
+they express the send status interval  (ms) and the scan interval (ms)
+
+Defaults:
+```
+ci 500 1000
+```
+
 ## ~~Configuration of contact sensors~~ (no more available from 0.6.0)
 
 ```
@@ -163,5 +179,18 @@ By measuring the instant of receipt of the response `destinationTimestamp` it is
 latency = (destinationTimestamp - originateTimestamp - transmitTimestamp + receiveTimestamp + 1) / 2
 ```
 
+## Version
+
+```
+vr
+```
+
+The robot replies with
+
+```
+// vr 0.6.1
+
+```
+
 ---
-_Release 0.6.0_
+_Release 0.6.1_
