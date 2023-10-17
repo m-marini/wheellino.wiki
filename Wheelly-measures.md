@@ -48,6 +48,28 @@ rd 3 25 1
 re
 ```
 
+### Interruptions
+
+If the robot comes into contact with an obstacle the test is interrupted with the signal
+
+```
+!! Stopped for <rear>, <front> contacts
+```
+
+If the signal buffers robot comes into contact with an obstacle the test is interrupted with the signal
+
+```
+!! Stopped for <rear>, <front> contacts
+```
+
+if the signal buffers overflow the test is aborted with the signal
+
+```
+!! <Right | Left> buffer overflow
+```
+
+In case of interruption no report is sent.
+
 ## Stop Command
 
 ```
@@ -56,9 +78,7 @@ stop
 
 Stops the current test.
 
-In response, the robot sends the `stopped` signals.
-
-
+In response, the robot sends the `stopped` signals and no report is sent.
 
 ---
 _Release 0.6.1_
