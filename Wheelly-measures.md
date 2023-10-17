@@ -1,4 +1,4 @@
-The Wheels Measures32 sketch measures the speed of the wheels at a given engine power.
+The `WheelMeasures32` sketch measures the speed of the wheels at a given engine power.
 Communication with the outside takes place through the WiFi module on telnet port 22.
 
 The commands to manage the tests are:
