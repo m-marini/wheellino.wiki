@@ -1,19 +1,39 @@
 The `WheellyMeasures32` sketch measures the speed of the wheels at a given engine power.
 Communication with the outside takes place through the WiFi module on telnet port 22.
 
+There are two tests:
+
+## Power test
+
 The test consists of an increasing ramp of motor power from zero to the set value for the first half of the test followed by a decreasing ramp in the second half.
 
-The commands to manage the tests are:
-
-## Start Command
+The commands to start the test is:
 
 ```
-start <duration> <max left power> <max right power>
+pw <duration> <max left power> <max right power>
 ```
 
 `duration` is the duration of test in ms in the range between 1 and 60000
 
 `max left power` and `max right power` are the maximum powers applied to the left and rightmotors respectively in the range between -255 and 255.
+
+## Friction Test
+
+The test consists of an increasing ramp of motor power from zero until the wheel sensors activate and run for a test duration
+
+The commands to start the test is:
+
+```
+fr <stepInterval> <duration> <left direction> <right direction>
+```
+
+`stepInterval` is the interval (ms) between each increment/decrement of power in the range 1 and 1000.
+
+`duration` is the duration of test (ms) after the last sensor activation in the range between 1 and 1000
+
+`left direction` and `right direction` are the direction of the left and right motors respectively in the range between -1 and 1.
+
+## Response
 
 In response, the robot sends the `started`, `completed` signals and the report of the wheel movement sensor measurements.
 
@@ -50,7 +70,7 @@ rd 3 25 1 1
 re
 ```
 
-### Interruptions
+## Interruptions
 
 If the robot comes into contact with an obstacle the test is interrupted with the signal
 
@@ -72,15 +92,15 @@ if the signal buffers overflow the test is aborted with the signal
 
 In case of interruption no report is sent.
 
-## Stop Command
+## Halt Command
 
 ```
-stop
+ha
 ```
 
-Stops the current test.
+Halts the current test.
 
 In response, the robot sends the `stopped` signals and no report is sent.
 
 ---
-_Release 0.6.1_
+_Release 0.7.0_
