@@ -95,9 +95,6 @@ cc <moveRotThreshold> <minRotRange> <maxRotRange> <maxRotPps>
 ```
 Configures the motion controller.
 
-The value of `moveRotThreshold` should be in range 0 ... 180, it expresses the threshold of
-the direction difference under which the robot moves forward.
-
 The value of `minRotRange` should be in range 0 ... 180, it expresses the threshold of direction difference under wich the robot does not turn.
 
 The value of `maxRotRange` should be in range 0 ... 180, it expresses the direction difference above which the robot turn to the maximum angular speed.
@@ -106,7 +103,7 @@ The value of `maxRotPos` should be in range 1 ... 20, it expresses the maximum m
 
 Default:
 ```
-cc 30 3 30 10
+cc 3 30 10
 ```
 
 ## Configuration of motion sensors
@@ -188,9 +185,9 @@ vr
 The robot replies with
 
 ```
-// vr 0.6.1
+// vr 0.7.0
 
 ```
 
 ---
-_Release 0.6.1_
+_Release 0.7.0_
