@@ -19,17 +19,17 @@ pw <duration> <max left power> <max right power>
 
 ## Friction Test
 
-The test consists of an increasing ramp of motor power from zero until the wheel sensors activate and run for a test duration
+The test consists of an increasing ramp of motor power from zero until the wheel sensors activate for a thresold pulses number and than ramp down to zero
 
 The commands to start the test is:
 
 ```
-fr <stepInterval> <duration> <left direction> <right direction>
+fr <stepInterval> <pulseThreshold> <left direction> <right direction>
 ```
 
 `stepInterval` is the interval (ms) between each increment/decrement of power in the range 1 and 1000.
 
-`duration` is the duration of test (ms) after the last sensor activation in the range between 1 and 1000
+`pulseThreshold` is the number of pulses above which the test ramp down the power in the range between 1 and 1000
 
 `left direction` and `right direction` are the direction of the left and right motors respectively in the range between -1 and 1.
 
