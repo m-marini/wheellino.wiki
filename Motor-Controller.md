@@ -24,6 +24,10 @@ The power control takes place with a feedback system from the measured speed.
 
 ~The power is increased at a speed proportional to the difference between the requested speed and the actual speed.~
 
+The power is increased at a speed proportional to two factors:
+- the difference between the requested speed and the actual speed plus (feedback)
+- the change of required speed (linear dependency)
+
 To avoid too high accelerations which would make the wheels slip, speed variation is limited to a maximum value $Ax$.
 
 Given:
