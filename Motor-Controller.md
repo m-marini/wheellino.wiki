@@ -32,11 +32,16 @@ To avoid too high accelerations which would make the wheels slip, power speed va
 
 $clip(x) = \min(\max(x, -A_x), A_x)$
 
+The theoretical power function $f(x)$ is define as
+
+$f(x) = P_1 + m \cdot x$
+
+with $m$ and $P_1$ defined differently for positive and negative speeds.
+
 Then given:
 
 - $x(t)$ the required speed,
 - $\omega(t)$ the measured speed,
-- $f(x)$ the speed to theoretical power function
 - $P_{th}$ the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
 - $\mu$ the feedback factor,
 - $\alpha$ the mix factor $(0, \dots, 1)$
@@ -51,7 +56,7 @@ $~\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \Delta t~$
 
 ### Inverse movement
 
-The same principle applies for movement in the opposite direction bearing in mind that the parameters $P_0, P_1, \mu$ could be different due to the asymmetry of the robot physics.
+The same principle applies for movement in the opposite direction bearing in mind that the parameters $P_0, P_1, \mu, m$ could be different due to the asymmetry of the robot physics.
 
 ### Implementation
 
