@@ -26,8 +26,6 @@ The real power applied $P$ is composed by two factors:
 - the feedback power $P_F$ 
 - the theoretical power $P_T$.
 
-~The power is increased at a speed proportional to the difference between the requested speed and the actual speed.~
-
 To avoid too high accelerations which would make the wheels slip, power speed variation is limited (ABS) to value $\pm A_x$ using the clip function
 
 $clip(x) = \min(\max(x, -A_x), A_x)$
@@ -52,8 +50,6 @@ $P_T(t + \Delta t) = P_T(t) + clip \left( \frac{f(x(t)) - P_T(t)}{\Delta t} \rig
 
 $P_F(t + \Delta t) = P_F(t) + clip \left( \mu \cdot [x(t) - \omega(t)] \\right) \cdot \Delta t$
 
-$~\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \Delta t~$
-
 ### Inverse movement
 
 The same principle applies for movement in the opposite direction bearing in mind that the parameters $P_0, P_1, \mu, m$ could be different due to the asymmetry of the robot physics.
@@ -61,8 +57,6 @@ The same principle applies for movement in the opposite direction bearing in min
 ### Implementation
 
 The implementation takes place through numerical calculation with long integers therefore we must use some scaling factor $s = 10000$ for the $\alpha, \mu$.
-
-$~\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \frac{\Delta t}{s}~$
 
 $P(t) = \max \left( \frac{\alpha \cdot P_T(t) + (1 - \alpha) \cdot P_F(t)}{s}, P_{th} \right)$
 
