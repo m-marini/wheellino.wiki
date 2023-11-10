@@ -56,13 +56,19 @@ The same principle applies for movement in the opposite direction bearing in min
 
 ### Implementation
 
-The implementation takes place through numerical calculation with long integers therefore we must use some scaling factor $s = 10000$ for the $\alpha, \mu, m$ factors.
+The implementation takes place through numerical calculation with long integers therefore we must use some scaling factors for the $\alpha, \mu, m$ factors.
 
-$f(x) = P_1 + \frac{m \cdot x}{s}$
+$f(x) = P_1 + \frac{(P_x-P_1) \cdot x}{s_m}$
 
-$P(t) = \max \left( \frac{\alpha \cdot P_T(t) + (1 - \alpha) \cdot P_F(t)}{s}, P_{th} \right)$
+where $s_m=120$ is the scaling factor equal to the maximum speed and $P_x$ expresses the theoretical power to run at maximum speed
 
-$P_F(t + \Delta t) = P_F(t) + clip \left( \mu \cdot [x(t) - \omega(t)] \\right) \cdot \frac{\Delta t}{s}$
+$P(t) = \max \left( \frac{\alpha \cdot P_T(t) + (s_\alpha - \alpha) \cdot P_F(t)}{s_\alpha}, P_{th} \right)$
+
+where $s_\alpha = 100$ is the scaling factor so that $\alpha$ goes from 0 ($P_F$ only) to 100 ($P_T$ only)
+
+$P_F(t + \Delta t) = P_F(t) + clip \left( \mu \cdot [x(t) - \omega(t)] \\right) \cdot \frac{\Delta t}{s_\mu}$
+
+where $s_\mu = 10000$ is the scaling factor and $\mu$ express the 10 times the power increment per each pps of speed difference per seconds
 
 ---
 _Release 0.7.0_
