@@ -56,7 +56,9 @@ The same principle applies for movement in the opposite direction bearing in min
 
 ### Implementation
 
-The implementation takes place through numerical calculation with long integers therefore we must use some scaling factor $s = 10000$ for the $\alpha, \mu$.
+The implementation takes place through numerical calculation with long integers therefore we must use some scaling factor $s = 10000$ for the $\alpha, \mu, m$ factors.
+
+$f(x) = P_1 + \frac{m \cdot x}{s}$
 
 $P(t) = \max \left( \frac{\alpha \cdot P_T(t) + (1 - \alpha) \cdot P_F(t)}{s}, P_{th} \right)$
 
