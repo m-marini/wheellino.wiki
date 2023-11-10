@@ -18,23 +18,30 @@ When the robot is stopped, the power to be delivered must overcome the stiction,
 
 When the robot is moving, the power to be delivered must overcome the dinamic friction, therefore it must be greater than $P_0$..
 
-### Feedback, integration, ABS factors
+### TCS - Traction Control System
 
 The power control takes place with a feedback system from the measured speed.
 
 The real power applied $P$ is composed by two factors:
+
 - the feedback power $P_F$ 
 - the theoretical power $P_T$.
 
-To avoid too high accelerations which would make the wheels slip, power speed variation is limited (ABS) to value $\pm A_x$ using the clip function
+#### ASR (Anti-slip Regulation)
 
-$clip(x) = \min(\max(x, -A_x), A_x)$
+To avoid too high accelerations which would make the wheels slip, power speed variation is limited to value $\pm A$ using the $asr$ function that return the power changes given the computed power variation and the time interval
+
+$asr(x, \Delta t) = \min(\max(x, -A \cdot \Delta t), A_x \cdot \Delta t)$
+
+#### Theoretical Power Function
 
 The theoretical power function $f(x)$ is define as
 
 $f(x) = P_1 + m \cdot x$
 
 with $m$ and $P_1$ defined differently for positive and negative speeds.
+
+#### Real power function
 
 Then given:
 
@@ -46,9 +53,9 @@ Then given:
 
 $P(t) = \max(\alpha \cdot P_T(t) + (1 - \alpha) \cdot P_F(t), P_{th})$
 
-$P_T(t + \Delta t) = P_T(t) + clip \left( \frac{f(x(t)) - P_T(t)}{\Delta t} \right) \cdot \Delta t$
+$P_T(t + \Delta t) = P_T(t) + asr \left( f(x(t)) - P_T(t), \Delta t \right) $
 
-$P_F(t + \Delta t) = P_F(t) + clip \left( \mu \cdot [x(t) - \omega(t)] \\right) \cdot \Delta t$
+$P_F(t + \Delta t) = P_F(t) + asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t, \Delta t \right)$
 
 ### Inverse movement
 
@@ -60,6 +67,8 @@ The implementation takes place through numerical calculation with long integers 
 
 #### Theoretical Function Implementation
 
+The implementation of the theoretical power function is modified to achieve easier parameterization
+
 $f(x) = P_1 + \frac{(P_x-P_1) \cdot x}{s_m}$
 
 where $s_m=120$ is the scaling factor equal to the maximum speed and $P_x$ expresses the theoretical power to run at maximum speed
@@ -70,32 +79,53 @@ $P(t) = \max \left( \frac{\alpha \cdot P_T(t) + (s_\alpha - \alpha) \cdot P_F(t)
 
 where $s_\alpha = 100$ is the scaling factor so that $\alpha$ goes from 0 ($P_F$ only) to 100 ($P_T$ only)
 
+#### ASR Function Implementation
+
+$asr(x, \Delta t) = \min(\max(x, -P_x(\Delta t), P_x(\Delta t)) $
+
+$P_x(\Delta t) = \frac{A \cdot \Delta t}{s_a}$
+
+$A = \frac{P_x \cdot s_a}{\delta t}$
+
+The minum value of $A$ is when $P_x = 1 u$ in the minimum  time interval $\Delta t = 100 ms$
+
+$A_{min} = \frac{1}{100} = 10 \times 10^{-3} \frac{u}{ms} = 10 \frac{u}{s}$
+
+Setting $s_a=1000$ we can represent $A$ as integers of units per second.
+
+The maximum value is when $P_x = 255 u$ in the minimum time interval $\Delta t = 100 ms$
+
+$A_{max} = \frac{255}{100} = 2.55 \frac{u}{ms} = 2550 \frac{u}{s}$
+
+The empirical value measured is
+
+$A_{emp} \approx 160 \frac{u}{s}$
+
 #### Feedback Power Implementation
 
 $\Delta P_F(t) = \frac{\mu \cdot \Delta \omega \Delta t}{s_\mu}$
 
 $\mu = \frac{\Delta P_F(t) s_\mu}{\Delta \omega \Delta t}$
 
-Il valore minimo di $\mu$ si quando si ha una variazione della potenza dell'unità minima $\Delta P_F(t)=1 u$ per la massima velocità $\Delta \omega = 120 pps$ nell'intervallo minimo di tempo $\Delta t = 100 ms$
+The minimum value of $\mu$ is when there is a change in the power of the minimum unit $\Delta P_F(t)=1 u$ for the maximum speed $\Delta \omega = 120 pps$ in the minimum time interval $\Delta t = 100 ms$
 
 $\mu_{min} = \frac{1}{12} \times 10^{-3} \frac{u}{pps \cdot ms} \approx 83 \times 10^{-6} \frac{u}{pps \cdot ms} \approx 83 \frac{mu}{pps \cdot s} $
 
-ponendo $s_\mu = 10^6$ possiamo rappresentare $\mu$ come intero di $\frac{mu}{pps \cdot s}$ quindi
+Setting $s_\mu = 10^6$ we can represent $\mu$ as integer of milliunit per pps per second therefore
 
 $\Delta P_F(t) = \frac{\mu \cdot \Delta \omega \Delta t}{10^6}$
 
-Il valore massimo si ottiene quando si ha la massima variazione di potenza $\Delta P_F(t)=255 u$ per la minima velocità $\Delta \omega = 1 pps$ nell'intervallo minimo di tempo $\Delta t = 100 ms$
+The maximum value is obtained when there is the maximum power variation $\Delta P_F(t)=255 u$ for the minimum speed $\Delta \omega = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
 
 $\mu_{max} = \frac{255 \cdot 10^6}{100} = 2.55 \times 10^{6} \frac{mu}{pps \cdot s} $
 
-Il valore empirico misurato è
+The empirical value measured is
 
-$\mu_{max} \approx 20000 \frac{mu}{pps \cdot s} $
+$\mu_{emp} \approx 20 \times 10^3 \frac{mu}{pps \cdot s} $
 
+Finally
 
-$P_F(t + \Delta t) = P_F(t) + clip \left( \mu \cdot [x(t) - \omega(t)] \\right) \cdot \frac{\Delta t}{s_\mu}$
-
-where $s_\mu = 10000$ is the scaling factor and $\mu$ express the 10 times the power increment per each pps of speed difference per seconds
+$P_F(t + \Delta t) = P_F(t) + asr \left( \frac{\mu \cdot [x(t) - \omega(t)] \cdot \Delta t}{s_\mu}, \Delta t \right)$
 
 ---
 _Release 0.7.0_
