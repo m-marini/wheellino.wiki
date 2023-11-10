@@ -22,30 +22,32 @@ When the robot is moving, the power to be delivered must overcome the dinamic fr
 
 The power control takes place with a feedback system from the measured speed.
 
+The real power applied $P$ is composed by two factors:
+- the feedback power $P_F$ 
+- the theoretical power $P_T$.
+
 ~The power is increased at a speed proportional to the difference between the requested speed and the actual speed.~
 
-The power is increased at a speed proportional to two factors:
-- the difference between the requested speed and the actual speed plus (feedback)
-- the change of required speed (linear dependency)
+To avoid too high accelerations which would make the wheels slip, power speed variation is limited (ABS) to value $\pm A_x$ using the clip function
 
-To avoid too high accelerations which would make the wheels slip, speed variation is limited to a maximum value $Ax$.
+$clip(x) = \min(\max(x, -A_x), A_x)$
 
-Given:
+Then given:
+
 - $x(t)$ the required speed,
 - $\omega(t)$ the measured speed,
-- $\mu$ the feedback factor,
-- $\nu$ the linear factor,
-- $A_x$ the maximum power increment speed
+- $f(x)$ the speed to theoretical power function
 - $P_{th}$ the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
+- $\mu$ the feedback factor,
+- $\alpha$ the mix factor $(0, \dots, 1)$
 
-We get
+$P(t) = \max(\alpha \cdot P_T(t) + (1 - \alpha) \cdot P_F(t), P_{th})$
+
+$P_T(t + \Delta t) = P_T(t) + clip \left( \frac{f(x(t)) - P_T(t)}{\Delta t} \right) \cdot \Delta t$
+
+$P_F(t + \Delta t) = P_F(t) + clip \left( \mu \cdot [x(t) - \omega(t)] \\right) \cdot \Delta t$
 
 $~\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \Delta t~$
-
-$\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)) + \nu \cdot (x(t) - x(t - \Delta t)), A_x) \cdot \Delta t$
-
-$P(t + \Delta t) = \max(P(t) + \Delta P(t), P_{th})$
-
 
 ### Inverse movement
 
@@ -53,11 +55,13 @@ The same principle applies for movement in the opposite direction bearing in min
 
 ### Implementation
 
-The implementation takes place through numerical calculation with long integers therefore we must use some scaling factor $s = 10000$.
+The implementation takes place through numerical calculation with long integers therefore we must use some scaling factor $s = 10000$ for the $\alpha, \mu$.
 
 $~\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)), A_x) \cdot \frac{\Delta t}{s}~$
 
-$\Delta P(t) = \min(\mu \cdot (x(t) - \omega(t)) + \nu \cdot (x(t) - x(t - \Delta t)), A_x) \cdot \frac{\Delta t}{s}$
+$P(t) = \max \left( \frac{\alpha \cdot P_T(t) + (1 - \alpha) \cdot P_F(t)}{s}, P_{th} \right)$
+
+$P_F(t + \Delta t) = P_F(t) + clip \left( \mu \cdot [x(t) - \omega(t)] \\right) \cdot \frac{\Delta t}{s}$
 
 ---
 _Release 0.7.0_
