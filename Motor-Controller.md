@@ -43,19 +43,19 @@ with $m$ and $P_1$ defined differently for positive and negative speeds.
 
 #### Real power function
 
-Then given:
+Given:
 
 - $x(t)$ the required speed,
 - $\omega(t)$ the measured speed,
 - $P_{th}$ the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
 - $\mu$ the feedback factor,
-- $\alpha$ the mix factor $(0, \dots, 1)$
+- $\alpha$ the theoretical power factor $(0, \dots, 1)$
 
-$P(t) = \max(\alpha \cdot P_T(t) + (1 - \alpha) \cdot P_F(t), P_{th})$
+we can compute the real power applied to the motor for positive speed:
 
-$P_T(t + \Delta t) = P_T(t) + asr \left( f(x(t)) - P_T(t), \Delta t \right) $
+$\Delta P(t) = asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t + \alpha \cdot [f(x) - P(t)], \Delta t \right)$
 
-$P_F(t + \Delta t) = P_F(t) + asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t, \Delta t \right)$
+$P(t) = \max(P(t) + \Delta P(t), P_{th})$
 
 ### Inverse movement
 
@@ -72,12 +72,6 @@ The implementation of the theoretical power function is modified to achieve easi
 $f(x) = P_1 + \frac{(P_x-P_1) \cdot x}{s_m}$
 
 where $s_m=120$ is the scaling factor equal to the maximum speed and $P_x$ expresses the theoretical power to run at maximum speed
-
-#### Real Power Implementation
-
-$P(t) = \max \left( \frac{\alpha \cdot P_T(t) + (s_\alpha - \alpha) \cdot P_F(t)}{s_\alpha}, P_{th} \right)$
-
-where $s_\alpha = 100$ is the scaling factor so that $\alpha$ goes from 0 ($P_F$ only) to 100 ($P_T$ only)
 
 #### ASR Function Implementation
 
@@ -103,11 +97,13 @@ $A_{emp} \approx 160 \frac{u}{s}$
 
 #### Feedback Power Implementation
 
-$\Delta P_F(t) = \frac{\mu \cdot \Delta \omega \Delta t}{s_\mu}$
+$\Delta \omega(t) = x(t) - \omega(t)$
 
-$\mu = \frac{\Delta P_F(t) s_\mu}{\Delta \omega \Delta t}$
+$\Delta P_F(t) = \frac{\mu \cdot \Delta \omega(t) \cdot \Delta t}{s_\mu}$
 
-The minimum value of $\mu$ is when there is a change in the power of the minimum unit $\Delta P_F(t)=1 u$ for the maximum speed $\Delta \omega = 120 pps$ in the minimum time interval $\Delta t = 100 ms$
+$\mu = \frac{\Delta P_F(t) \cdot s_\mu}{\Delta \omega(t) \cdot \Delta t}$
+
+The minimum value of $\mu$ is when there is a change in the power of the minimum unit $\Delta P_F(t)=1 u$ for the maximum speed $\Delta \omega(t) = 120 pps$ in the minimum time interval $\Delta t = 100 ms$
 
 $\mu_{min} = \frac{1}{12} \times 10^{-3} \frac{u}{pps \cdot ms} \approx 83 \times 10^{-6} \frac{u}{pps \cdot ms} \approx 83 \frac{mu}{pps \cdot s} $
 
@@ -115,7 +111,7 @@ Setting $s_\mu = 10^6$ we can represent $\mu$ as integer of milliunit per pps pe
 
 $\Delta P_F(t) = \frac{\mu \cdot \Delta \omega \Delta t}{10^6}$
 
-The maximum value is obtained when there is the maximum power variation $\Delta P_F(t)=255 u$ for the minimum speed $\Delta \omega = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
+The maximum value is obtained when there is the maximum power variation $\Delta P_F(t)=255 u$ for the minimum speed $\Delta \omega(t) = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
 
 $\mu_{max} = \frac{255 \cdot 10^6}{100} = 2.55 \times 10^{6} \frac{mu}{pps \cdot s} $
 
@@ -123,9 +119,21 @@ The empirical value measured is
 
 $\mu_{emp} \approx 20 \times 10^3 \frac{mu}{pps \cdot s} $
 
-Finally
 
-$P_F(t + \Delta t) = P_F(t) + asr \left( \frac{\mu \cdot [x(t) - \omega(t)] \cdot \Delta t}{s_\mu}, \Delta t \right)$
+#### Theoretical Power Implementation
+
+$\Delta P_T(t) = \frac{\alpha \cdot [f(x(t)) - P(t)]}{s_\alpha}$
+
+where $s_\alpha = 100$ is the scaling factor so that $\alpha$ goes from 0 (no $P_T$ component) to 100 (full $P_T$ component)
+
+
+#### Real power implementation
+
+Finnally
+
+$\Delta P(t) = asr(\Delta P_T(t) + \Delta P_F(t), \Delta t)$
+
+$P(t) = \max \left( P(t) + \Delta P(t)), P_{th} \right)$
 
 ---
 _Release 0.7.0_
