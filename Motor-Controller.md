@@ -37,9 +37,11 @@ $asr(x, \Delta t) = \min(\max(x, -A \cdot \Delta t), A_x \cdot \Delta t)$
 
 The theoretical power function $f(x)$ is define as
 
-$f(x) = P_1 + m \cdot x$
+$f(x) = P_{th} + m \cdot x$
 
-with $m$ and $P_1$ defined differently for positive and negative speeds.
+with $P_{th}$ the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
+
+Both $m$ and $P_th$ are defined differently for positive and negative speeds.
 
 #### Real power function
 
@@ -47,7 +49,6 @@ Given:
 
 - $x(t)$ the required speed,
 - $\omega(t)$ the measured speed,
-- $P_{th}$ the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
 - $\mu$ the feedback factor,
 - $\alpha$ the theoretical power factor $(0, \dots, 1)$
 
