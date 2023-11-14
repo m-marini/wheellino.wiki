@@ -170,7 +170,7 @@ ci 500 1000
 qc
 ```
 
-The ropot replies  with current configuration parameters
+The robot replies  with current configuration parameters
 
 ```
 // ...
