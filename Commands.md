@@ -85,8 +85,6 @@ The value of `ax` should be in range 0 ... 16383 (default 200 U/s)
 
 The value of `alpha` should be in range 0 ... 100 (default 25 %)
 
-The values of `muForward`, `muBackward` should be in range 0 ... 16383 (default 64 = 6.4 mU/pps/s)
-
 See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controller)
 
 Default:
