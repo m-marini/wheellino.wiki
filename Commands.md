@@ -161,22 +161,6 @@ Defaults:
 ci 500 1000
 ```
 
-## ~~Configuration of contact sensors~~ (no more available from 0.6.0)
-
-```
-ct <frontThreshold> <rearThreshold>
-```
-~~Configures the threshold of contact sensors~~
-
-~~The `frontThreshold` and `rearThreshold` should be in 0 ... 1023 range.~~
-
-~~They express the threshold values of the contact signals above which the ro~~bot signals the obstacle status~~
-
-~~Defaults:~~
-```
-ct 160 160
-```
-
 ## qc - Query configuration
 
 ```
