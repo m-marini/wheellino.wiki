@@ -67,25 +67,46 @@ Resets the robot setting the offset direction to the current robot direction
 ## Configuration of motor controller
 
 ```
-cl <muForward> <muBackward> <ax> <p0Forward> <p1Forward> <p0Backward> <p1Backward> 
-cr <muForward> <muBackward> <ax> <p0Forward> <p1Forward> <p0Backward> <p1Backward> 
+tcsl <p0Forward> <p1Forward> <pxForward> <p0Backward> <p1Backward> <pxBackward> <ax> <alpha>
+tcsr <p0Forward> <p1Forward> <pxForward> <p0Backward> <p1Backward> <pxBackward> <ax> <alpha>
 ```
 
-Configures the left `cl` or right `cr` motor controller.
+Configures the left `tcsl` or right `tcsr` motor controller.
 
-The values of `p0Forward`, `p1Forward` should be in range 0 ... 255
-The values of `p0Backward`, `p1Backword` should be in range -255 ... 0
+The values of `p0Forward`, `p1Forward` should be in range 0 ... 1000
+The values of `pxForward` should be in range 0 ... 1000
+The values of `p0Backward`, `p1Backword` should be in range -1000 ... 0
+The values of `pxBackward` should be in range -1000 ... 0
+The value of `ax` should be in range 0 ... 16383 (default 200 U/s)
+The value of `alpha` should be in range 0 ... 100 (default 25 %)
 
 The values of `muForward`, `muBackward` should be in range 0 ... 16383 (default 64 = 6.4 mU/pps/s)
-
-The value of `ax` should be in range 0 ... 16383 (default 1270 ~= 127 U/s)
 
 See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controller)
 
 Default:
 ```
-cl 64 64 1270 27 73 -27 -73
-cr 64 64 1270 27 73 -27 -73
+tcsl 59 73 255 -59 -73 -255 200 25
+tcsr 59 73 255 -59 -73 -255 200 25
+```
+
+## Configuration of motor controller feedback
+
+```
+fr <muForward> <muBackward>
+fl <muForward> <muBackward>
+```
+
+Configures the left `fl` or right `fr` motor controller feedback.
+
+The values of `muForward`, `muBackward` should be in range 0 ... 200000 (default 20000 mU/pps/s)
+
+See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controller)
+
+Default:
+```
+fl 20000 20000
+fr 20000 20000
 ```
 
 ## Configuration of motion controller
@@ -156,6 +177,18 @@ ct <frontThreshold> <rearThreshold>
 ct 160 160
 ```
 
+## Query configuration
+
+```
+qc
+```
+
+The ropot replies  with current configuration parameters
+
+```
+// ...
+```
+
 ## Clock sync
 
 ```
@@ -185,9 +218,9 @@ vr
 The robot replies with
 
 ```
-// vr 0.7.0
+// vr 0.7.1
 
 ```
 
 ---
-_Release 0.7.0_
+_Release 0.7.1_
