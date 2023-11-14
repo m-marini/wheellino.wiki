@@ -91,7 +91,7 @@ cr 64 64 1270 27 73 -27 -73
 ## Configuration of motion controller
 
 ```
-cc <moveRotThreshold> <minRotRange> <maxRotRange> <maxRotPps>
+cc <minRotRange> <maxRotRange> <maxRotPps>
 ```
 Configures the motion controller.
 
