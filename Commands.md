@@ -74,10 +74,15 @@ tcsr <p0Forward> <p1Forward> <pxForward> <p0Backward> <p1Backward> <pxBackward> 
 Configures the left `tcsl` or right `tcsr` motor controller.
 
 The values of `p0Forward`, `p1Forward` should be in range 0 ... 1000
+
 The values of `pxForward` should be in range 0 ... 1000
+
 The values of `p0Backward`, `p1Backword` should be in range -1000 ... 0
+
 The values of `pxBackward` should be in range -1000 ... 0
+
 The value of `ax` should be in range 0 ... 16383 (default 200 U/s)
+
 The value of `alpha` should be in range 0 ... 100 (default 25 %)
 
 The values of `muForward`, `muBackward` should be in range 0 ... 16383 (default 64 = 6.4 mU/pps/s)
