@@ -1,11 +1,11 @@
-## Halt
+## ha - Halt
 
 ```
 ha
 ```
 Halts the robot
 
-## Move the proximity sensor
+## sc - Move the proximity sensor
 
 ```
 sc <DEG>
@@ -27,7 +27,7 @@ sc 0
 ```
 Moves the proximity to the ahead
 
-## Move the robot
+## mv - Move the robot
 
 ```
 mv <DEG> <PPS>
@@ -57,14 +57,14 @@ mv -180 -5
 ```
 Moves the robot backward the -180 DEG direction at 5 pps
 
-## Reset the robot
+## rs - Reset the robot
 
 ```
 rs
 ```
 Resets the robot setting the offset direction to the current robot direction
 
-## Configuration of motor controller
+## tcsl - tcsr - Configuration of motor controller
 
 ```
 tcsl <p0Forward> <p1Forward> <pxForward> <p0Backward> <p1Backward> <pxBackward> <ax> <alpha>
@@ -90,7 +90,7 @@ tcsl 59 73 255 -59 -73 -255 200 25
 tcsr 59 73 255 -59 -73 -255 200 25
 ```
 
-## Configuration of motor controller feedback
+## fr - fl - Configuration of motor controller feedback
 
 ```
 fr <muForward> <muBackward>
@@ -109,7 +109,7 @@ fl 20000 20000
 fr 20000 20000
 ```
 
-## Configuration of motion controller
+## cc - Configuration of motion controller
 
 ```
 cc <minRotRange> <maxRotRange> <maxRotPps>
@@ -127,7 +127,7 @@ Default:
 cc 3 30 10
 ```
 
-## Configuration of motion sensors
+## cs - Configuration of motion sensors
 
 ```
 cs <time>
@@ -145,7 +145,7 @@ Defaults:
 cs 300
 ```
 
-## Configuration of intervals
+## ci - Configuration of intervals
 
 ```
 ci <send_interval> <scan_interval>
@@ -177,7 +177,7 @@ ct <frontThreshold> <rearThreshold>
 ct 160 160
 ```
 
-## Query configuration
+## qc - Query configuration
 
 ```
 qc
@@ -189,7 +189,7 @@ The ropot replies  with current configuration parameters
 // ...
 ```
 
-## Clock sync
+## ck - Clock sync
 
 ```
 ck <originateTimestamp >
@@ -209,7 +209,7 @@ By measuring the instant of receipt of the response `destinationTimestamp` it is
 latency = (destinationTimestamp - originateTimestamp - transmitTimestamp + receiveTimestamp + 1) / 2
 ```
 
-## Version
+## vr - Version
 
 ```
 vr
