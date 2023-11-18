@@ -9,9 +9,9 @@ The status of robot is sent every proxy sensor signal available (about 50 ms).
 |             Signal |   Unit |        Range | Description |
 |-------------------:|-------:|-------------:|-------------|
 |                 ts |     ms |          >=0 | the message local timestamp |
-|                  x | pulses |              | the x robot position |
-|                  y | pulses |              | the x robot position |
-|                dir |    DEG | -180 ... 179 | the robot direction |
+|                  x | pulses |              | the x robot position $(x > 0 \implies right, x < 0 \implies left)$ |
+|                  y | pulses |              | the y robot position $(y > 0 \implies front, y < 0 \implies rear)$ |
+|                dir |    DEG | -180 ... 179 | the robot direction $(0 \implies front, 90 \implies right, -90 \implies left, -180 \implies rear)$ |
 |          sensorDir |    DEG |   -90 ... 90 | the proxy sensor direction |
 |           echoTime |     us |  0 ... 50000 | the proxy sensor echo time |
 |               lpps |    pps | -120 ... 120 | the left motor speed |
