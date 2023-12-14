@@ -28,7 +28,7 @@ The motion signal is sent every configured interval or query status request
 px <ts> <sensorDir> <echoTime> <x> <y> <dir>
 ```
 
-The status of robot is sent every proxy sensor signal available (about 50 ms).
+The proxy status is sent every proxy echo ping sample or query status request
 
 |             Signal |   Unit |        Range | Description |
 |-------------------:|-------:|-------------:|-------------|
@@ -39,33 +39,35 @@ The status of robot is sent every proxy sensor signal available (about 50 ms).
 |                  y | pulses |              | the y robot position at echo ping $(y > 0 \implies front, y < 0 \implies rear)$ |
 |                dir |    DEG | -180 ... 179 | the robot direction at echo ping $(0 \implies front, 90 \implies right, -90 \implies left, -180 \implies rear)$ |
 
-## Robot status
+## Contacts status
 
 ```
-st <ts> <x> <y> <dir> <sensorDir> <echoTime> <lpps> <rpps> <frontSignals> <rearSignals> <powerSupplySignal> <canMoveForwad> <canMoveBackward> <halt> <reqestedDir> <reqestedSpeed> <requestedSensorDir>
+ct <ts> <frontSignals> <rearSignals> <canMoveForwad> <canMoveBackward>
 ```
 
-The status of robot is sent every proxy sensor signal available (about 50 ms).
+The contacts status is sent every contacts change or query status request.
+The canMoveForward is also affected by proxy sensor ping.
+
+|             Signal |   Unit | Range | Description |
+|-------------------:|-------:|------:|-------------|
+|                 ts |     ms |   >=0 | the contacts local timestamp |
+|       frontSignals |      U |  0, 1 | the front contact signals (0 = contacts, 1 = no contacts) |
+|        rearSignals |      U |  0, 1 | the rear contat signals (0 = contacts, 1 = no contacts) |
+|      canMoveForwad |      U |  0, 1 | the forward move enable flag (0 cannot move / 1 can move) |
+|    canMoveBackward |      U |  0, 1 | the backward move enable flag (0 cannot move / 1 can move) |
+
+## Supply voltage
+
+```
+sv <ts> <powerSupplySignal>
+```
+
+The supply voltage is sent every suuply interval (about 5 s) or query status.
 
 |             Signal |   Unit |        Range | Description |
 |-------------------:|-------:|-------------:|-------------|
-|                 ts |     ms |          >=0 | the message local timestamp |
-|                  x | pulses |              | the x robot position $(x > 0 \implies right, x < 0 \implies left)$ |
-|                  y | pulses |              | the y robot position $(y > 0 \implies front, y < 0 \implies rear)$ |
-|                dir |    DEG | -180 ... 179 | the robot direction $(0 \implies front, 90 \implies right, -90 \implies left, -180 \implies rear)$ |
-|          sensorDir |    DEG |   -90 ... 90 | the proxy sensor direction |
-|           echoTime |     us |  0 ... 50000 | the proxy sensor echo time |
-|               lpps |    pps | -120 ... 120 | the left motor speed |
-|               rpps |    pps | -120 ... 120 | the right motor speed |
-|       frontSignals |      U |   0 ... 1023 | the front contact signals () |
-|        rearSignals |      U |   0 ... 1023 | the rear contat signals |
-|  powerSupplySignal |      U |   0 ... 1023 | the power supply signal |
-|      canMoveForwad |      U |         0, 1 | the forward move enable flag (0 cannot move / 1 can move) |
-|    canMoveBackward |      U |         0, 1 | the backward move enable flag (0 cannot move / 1 can move) |
-|               halt |      U |         0, 1 | the halt status (0 moving, 1 halt) |
-|       requestedDir |    DEG | -180 ... 179 | the requested command robot direction |
-|     requestedSpeed |    pps |   -20 ... 20 | the requested command robot speed |
-| requestedSensorDir |    DEG |   -90 ... 90 | the requested command proxy sensor direction |
+|                 ts |     ms |          >=0 | the supply voltage local timestamp |
+|  powerSupplySignal |      U |   0 ... 4095 | the power supply signal |
 
 ## Statistics
 
