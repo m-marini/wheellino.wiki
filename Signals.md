@@ -1,3 +1,27 @@
+## Motion
+
+```
+mv <ts> <x> <y> <dir> <lpps> <rpps> <imuError> <halt> <requestedDir> <requestedSpeed> <targetLPps> <targetRPps> <leftPower> <rightPower> 
+```
+
+The motion signal is sent every configured interval or query status request
+
+|             Signal |   Unit |        Range | Description |
+|-------------------:|-------:|-------------:|-------------|
+|                 ts |     ms |          >=0 | the message local timestamp |
+|                  x | pulses |              | the x robot position $(x > 0 \implies right, x < 0 \implies left)$ |
+|                  y | pulses |              | the y robot position $(y > 0 \implies front, y < 0 \implies rear)$ |
+|                dir |    DEG | -180 ... 179 | the robot direction $(0 \implies front, 90 \implies right, -90 \implies left, -180 \implies rear)$ |
+|               lpps |    pps | -120 ... 120 | the left motor speed |
+|               rpps |    pps | -120 ... 120 | the right motor speed |
+|               halt |      U |         0, 1 | the halt status (0 moving, 1 halt) |
+|       requestedDir |    DEG | -180 ... 179 | the requested command robot direction |
+|     requestedSpeed |    pps |   -40 ... 40 | the requested command robot speed |
+|         targetLPps |    pps |   -40 ... 40 | the target left motor speed |
+|         targetRPps |    pps |   -40 ... 40 | the target right motor speed |
+|          leftPower |      U | -255 ... 255 | the left motor power |
+|         rightPower |      U | -255 ... 255 | the right motor power |
+
 ## Robot status
 
 ```
@@ -48,4 +72,4 @@ The signal is sent when an error occours in the robot.
 The text contains the description of error
 
 ---
-_Release 0.3.1_
+_Release 0.8.0_
