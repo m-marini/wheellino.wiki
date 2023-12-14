@@ -176,6 +176,22 @@ The robot replies  with current configuration parameters
 // ...
 ```
 
+
+## qs - Query status
+
+```
+qs
+```
+
+The robot replies  with current status messages
+
+```
+mt ...
+px ...
+ct ...
+sv ...
+```
+
 ## ck - Clock sync
 
 ```
@@ -205,9 +221,9 @@ vr
 The robot replies with
 
 ```
-// vr 0.7.1
+// vr 0.8.0
 
 ```
 
 ---
-_Release 0.7.1_
+_Release 0.8.0_
