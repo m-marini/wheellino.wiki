@@ -69,12 +69,18 @@ The supply voltage is sent every suuply interval (about 5 s) or query status.
 |                 ts |     ms |          >=0 | the supply voltage local timestamp |
 |  powerSupplySignal |      U |   0 ... 4095 | the power supply signal |
 
-Map value
+Measured
+
+| Value (U) | Voltage (V) |
+|----------:|------------:|
+|      2243 |        10.4 |
+|      2254 |        10.5 |
+
+Map
 
 | Value (U) | Voltage (V) |
 |----------:|------------:|
 |      2165 |         9.8 |
-|      2243 |        10.4 |
 |      2683 |        12.3 |
 
 
