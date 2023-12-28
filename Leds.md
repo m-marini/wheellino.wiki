@@ -1,5 +1,13 @@
 
-## Wheelly status led
+## Wheelly status leds
+
+### Start up
+
+During calibration the red status LED is on.
+
+While connecting to the wifi network the red status LED is flashing.
+
+### Working
 
 The red status LED flashes slowly in the event of a single contact (front or rear) and flashes quickly in the event of an error or block.
 
