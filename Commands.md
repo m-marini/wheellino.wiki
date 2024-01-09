@@ -35,7 +35,7 @@ mv <DEG> <PPS>
 Moves the robot to a specific direction with a specific speed
 
 The direction is expressed in degree to the right side relative to the offset direction (the initial direction of robot).
-The speed is expressed in pulse per seconds of speed sensors, limited up to the maximum of 20 pps.
+The speed is expressed in pulse per seconds of speed sensors, limited up to the maximum of 60 pps.
 
 A positive speed moves the robot forward in the specified direction.
 
