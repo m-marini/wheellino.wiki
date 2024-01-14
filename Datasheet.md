@@ -6,10 +6,10 @@
 - Distance per pulse: 5.3 mm
 - Direction rotation per pulse: 2.2 DEG
 
-## Dinamics
+## Dynamics
 
 - Weight: 785 g
-- Acceleration at full load at 12V power supply (255 U): _?_ ppss (pulse / seconds^2)
+- Acceleration at full load at 12V power supply (255 U): 190 ppss (pulse / seconds^2)
 - Wheel idle speed: ~60 pps~
 - Wheel speed at full load: ~20 pps~
 - Max wheel speed at full load at 12V power supply (255 U): ^20 pps~
