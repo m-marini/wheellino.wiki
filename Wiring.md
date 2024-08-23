@@ -67,8 +67,8 @@
 |----:|--------|-------------|
 |   1 |        | 5V          |
 |   2 |        | Gnd         |
-|   3 |        | 5V          |
-|   4 |        | Gnd         |
+|   3 | White  | 5V          |
+|   4 | Black  | Gnd         |
 |   5 | Green  | 5V          |
 |   6 | Blue   | Gnd         |
 
@@ -93,6 +93,29 @@
 |   3 | Brown  | 5V          |
 |   4 | Black  | Gnc         |
 
+## ESP32 Web Cam programming
+
+| PIN |  Color | Description |
+|----:|--------|-------------|
+|   1 |        | NA          |
+|   2 |        | NA          |
+|   3 | Brown  | 5V          |
+|   4 | Green  | GND         |
+|   5 | Yellow | UOT         |
+|   6 | Orange | UOR         |
+|   7 | Jumper | GND         |
+|   8 | Jumper | IO00        |
+
+## UART Adapter
+
+| PIN |  Color | Description |
+|----:|--------|-------------|
+|   1 | Brown  | 5V          |
+|   2 |        | 3V3         |
+|   3 | Orange | TXD         |
+|   4 | Yellow | RXD         |
+|   5 | Green  | GND         |
+
 ## Wiring photos
 
 ![Wheelly](Wheelly32-1.jpg)
@@ -101,4 +124,4 @@
 ![Wheelly](Wheelly32-4.jpg)
 
 ---
-_Release 0.6.0_
+_Release 0.6.1_
