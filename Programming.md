@@ -7,7 +7,7 @@ Select the `AI Thinker ESP32 CAM` board.
 Select the sketch `CameraWebServer/CameraWebServer.ino`
 
 
-## ESP32 Web Cam programming
+## ESP32 Web Cam
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -29,3 +29,6 @@ Select the sketch `CameraWebServer/CameraWebServer.ino`
 |   3 | Orange | TXD         |
 |   4 | Yellow | RXD         |
 |   5 | Green  | GND         |
+
+---
+_Release 0.8.0_
