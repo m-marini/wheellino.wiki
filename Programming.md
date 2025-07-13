@@ -1,3 +1,9 @@
+## ESP32 Programming
+
+Select the `ESP32 Dev Kit` board.
+
+Select the sketch `WheellyESP32/WheellyESP32.ino`
+
 ## Web cam programming
 
 Wire the UART Adapter to the WESP32 Web Cam
