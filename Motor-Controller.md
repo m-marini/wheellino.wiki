@@ -31,7 +31,7 @@ The real power applied $P$ is composed by two factors:
 
 To avoid too high accelerations which would make the wheels slip, power speed variation is limited to value $\pm A$ using the $asr$ function that return the power changes given the computed power variation and the time interval
 
-$asr(x, \Delta t) = \min(\max(x, -A \cdot \Delta t), A_x \cdot \Delta t)$
+$asr(x, \Delta t) = \min(\max(x, -A \cdot \Delta t), A \cdot \Delta t)$
 
 #### Theoretical Power Function
 
@@ -41,7 +41,7 @@ $f(x) = P_{th} + m \cdot x$
 
 with $P_{th}$ the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
 
-Both $m$ and $P_th$ are defined differently for positive and negative speeds.
+Both $m$ and $P_{th}$ are defined differently for positive and negative speeds.
 
 #### Real power function
 
@@ -49,14 +49,15 @@ Given:
 
 - $x(t)$ the required speed,
 - $\omega(t)$ the measured speed,
+- $P(t)$ the power applied
 - $\mu$ the feedback factor,
 - $\alpha$ the theoretical power factor $(0, \dots, 1)$
 
 we can compute the real power applied to the motor for positive speed:
 
-$\Delta P(t) = asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t + \alpha \cdot [f(x) - P(t)], \Delta t \right)$
+$\Delta P(t) = asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t + \alpha \cdot [f(x) - P(t)] \cdot \Delta t \right)$
 
-$P(t + \Delta t) = \max(P(t) + \Delta P(t), P_{th})$
+$P(t + \Delta t) = \max(P(t) + \Delta P(t) P_{th})$
 
 ### Inverse movement
 
