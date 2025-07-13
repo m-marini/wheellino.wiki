@@ -55,9 +55,9 @@ Given:
 
 we can compute the real power applied to the motor for positive speed:
 
-$\Delta P(t) = asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t + \alpha \cdot [f(x) - P(t)] \cdot \Delta t \right)$
+$\Delta P(t) = asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t + \alpha \cdot [f(x) - P(t)] \cdot \Delta t, A \Delta t \right)$
 
-$P(t + \Delta t) = \max(P(t) + \Delta P(t) P_{th})$
+$P(t + \Delta t) = \max(P(t) + \Delta P(t), P_{th})$
 
 ### Inverse movement
 
@@ -81,9 +81,9 @@ $asr(x, \Delta t) = \min(\max(x, -P_x(\Delta t), P_x(\Delta t)) $
 
 $P_x(\Delta t) = \frac{A \cdot \Delta t}{s_a}$
 
-$A = \frac{P_x \cdot s_a}{\delta t}$
+$A = \frac{P_x \cdot s_a}{\Delta t}$
 
-The minum value of $A$ is when $P_x = 1 u$ in the minimum  time interval $\Delta t = 100 ms$
+The minimum value of $A$ is when $P_x = 1 u$ in the minimum  time interval $\Delta t = 100 ms$
 
 $A_{min} = \frac{1}{100} = 10 \times 10^{-3} \frac{u}{ms} = 10 \frac{u}{s}$
 
