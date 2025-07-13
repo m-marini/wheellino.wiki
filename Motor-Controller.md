@@ -56,7 +56,7 @@ we can compute the real power applied to the motor for positive speed:
 
 $\Delta P(t) = asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t + \alpha \cdot [f(x) - P(t)], \Delta t \right)$
 
-$P(t) = \max(P(t) + \Delta P(t), P_{th})$
+$P(t + \Delta t) = \max(P(t) + \Delta P(t), P_{th})$
 
 ### Inverse movement
 
