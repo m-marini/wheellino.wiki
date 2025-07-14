@@ -1,5 +1,7 @@
 ## ESP32 Programming
 
+Install Arduino IDE 2.3.6
+
 Install Drivers from [Expressif](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/establish-serial-connection.html)
 
 Download `esp32` Boards by Expressif System
@@ -7,6 +9,12 @@ Download `esp32` Boards by Expressif System
 Select the `ESP32 Dev Module` board.
 
 Select the sketch `WheellyESP32/WheellyESP32.ino`
+
+### Dependencies
+
+Install the following libraries
+
+- `ESP32Servo by Kevin Harrington`
 
 ## Web cam programming
 
