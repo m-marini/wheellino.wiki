@@ -1,20 +1,18 @@
-## ESP32 Programming
+## Setup Arduino IDE
 
 Install Arduino IDE 2.3.6
 
+Download `esp32` 3.2.1 Boards by Expressif System 
+
 Install Drivers from [Expressif](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/establish-serial-connection.html)
 
-Download `esp32` Boards by Expressif System
+## ESP32 Programming
 
 Select the `ESP32 Dev Module` board.
 
+Install the `ESP32Servo by Kevin Harrington` 3.0.8 library
+
 Select the sketch `WheellyESP32/WheellyESP32.ino`
-
-### Dependencies
-
-Install the following libraries
-
-- `ESP32Servo by Kevin Harrington`
 
 ## Web cam programming
 
@@ -23,7 +21,6 @@ Wire the UART Adapter to the WESP32 Web Cam
 Select the `AI Thinker ESP32 CAM` board.
 
 Select the sketch `CameraWebServer/CameraWebServer.ino`
-
 
 ## ESP32 Web Cam
 
