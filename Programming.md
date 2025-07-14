@@ -2,7 +2,7 @@
 
 Install Arduino IDE 2.3.6
 
-Download `esp32` 3.2.1 Boards by Expressif System 
+Install boards `esp32` 3.2.1 by Expressif System 
 
 Install Drivers from [Expressif](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/establish-serial-connection.html)
 
