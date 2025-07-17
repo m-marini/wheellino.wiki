@@ -11,9 +11,6 @@ Install Drivers from [Expressif](https://docs.espressif.com/projects/esp-idf/en/
 Select the `ESP32 Dev Module` board.
 
 - Install the `ESP32Servo by Kevin Harrington` 3.0.8 library
-- ~~Install the `ASYNC TCP by ESP32Async` 3.4.5 library~~
-- ~~Install the `ESP Async WebServer by ESP32Async` 3.7.10 library~~
-- ~~Install the `ESPAsyncWebSrv by dvarrel` 1.2.9 library~~
 
 Select the sketch `WheellyESP32/WheellyESP32.ino`
 
