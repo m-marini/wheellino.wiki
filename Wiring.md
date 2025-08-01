@@ -30,20 +30,6 @@
 |   7 | Purple | RF          |
 |   8 | White  | 5V          |
 
-### Left Motor Power
-
-|  PIN | Driver Color | MotorColor |
-|-----:|--------------|------------|
-| OUT1 | Brown        | Orange     |
-| OUT2 | Red          | Red        |
-
-### Right Motor Power
-
-|  PIN | Driver Color | MotorColor |
-|-----:|--------------|------------|
-| OUT3 | Yellow       | Red        |
-| OUT4 | Orange       | Orange     |
-
 ### J4 - Wheels sensors
 
 | PIN |  Color | Description  |
@@ -106,6 +92,20 @@
 |   2 | Red    | SDA         |
 |   3 | Brown  | 5V          |
 |   4 | Black  | Gnc         |
+
+### Left Motor Power
+
+|  PIN | Board Color | MotorColor |
+|-----:|-------------|------------|
+| OUT1 | Brown       | Orange     |
+| OUT2 | Red         | Red        |
+
+### Right Motor Power
+
+|  PIN | Board Color | MotorColor |
+|-----:|-------------|------------|
+| OUT3 | Yellow      | Red        |
+| OUT4 | Orange      | Orange     |
 
 ## ESP32 Web Cam programming
 
