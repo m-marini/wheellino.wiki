@@ -32,28 +32,28 @@
 
 ### Left Motor Power
 
-| PIN |  Driver Color | MotorColor | Description |
-|----:|---------------|------------|-------------|
-|   1 |               |            |             |
-|   2 |               |            |             |
+|  PIN | Driver Color | MotorColor |
+|-----:|--------------|------------|
+| OUT1 | Brown        | Orange     |
+| OUT2 | Red          | Red        |
 
 ### Right Motor Power
 
-| PIN |  Driver Color | MotorColor | Description |
-|----:|---------------|------------|-------------|
-|   1 |               |            |             |
-|   2 |               |            |             |
+|  PIN | Driver Color | MotorColor |
+|-----:|--------------|------------|
+| OUT3 | Yellow       | Red        |
+| OUT4 | Orange       | Orange     |
 
 ### J4 - Wheels sensors
 
-| PIN |  Color | Sensor Color | Description |
-|----:|--------|--------------|-------------|
-|   1 | Orange |              | 3V3         |
-|   2 | White  |              | 3V3         |
-|   3 | Yellow |              | Gnd         |
-|   4 | Purple |              | Gnd         |
-|   5 | Green  |              | Left        |
-|   6 | Blue   |              | Right       |
+| PIN |  Color | Description  |
+|----:|--------|--------------|
+|   1 | Orange | 3V3 Left     |
+|   2 | White  | 3V3 Right    |
+|   3 | Yellow | Gnd Left     |
+|   4 | Purple | Gnd Right    |
+|   5 | Green  | Signal Left  |
+|   6 | Blue   | Signal Right |
 
 ### J5 - Contact sensors
 
