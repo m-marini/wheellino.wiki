@@ -30,16 +30,30 @@
 |   7 | Purple | RF          |
 |   8 | White  | 5V          |
 
+### Left Motor Power
+
+| PIN |  Driver Color | MotorColor | Description |
+|----:|---------------|------------|-------------|
+|   1 |               |            |             |
+|   2 |               |            |             |
+
+### Right Motor Power
+
+| PIN |  Driver Color | MotorColor | Description |
+|----:|---------------|------------|-------------|
+|   1 |               |            |             |
+|   2 |               |            |             |
+
 ### J4 - Wheels sensors
 
-| PIN |  Color | Description |
-|----:|--------|-------------|
-|   1 | Orange | 3V3         |
-|   2 | White  | 3V3         |
-|   3 | Yellow | Gnd         |
-|   4 | Purple | Gnd         |
-|   5 | Green  | Left        |
-|   6 | Blue   | Right       |
+| PIN |  Color | Sensor Color | Description |
+|----:|--------|--------------|-------------|
+|   1 | Orange |              | 3V3         |
+|   2 | White  |              | 3V3         |
+|   3 | Yellow |              | Gnd         |
+|   4 | Purple |              | Gnd         |
+|   5 | Green  |              | Left        |
+|   6 | Blue   |              | Right       |
 
 ### J5 - Contact sensors
 
@@ -124,4 +138,4 @@
 ![Wheelly](Wheelly32-4.jpg)
 
 ---
-_Release 0.6.1_
+_Release 0.8.0_
