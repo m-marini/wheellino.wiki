@@ -11,6 +11,7 @@ Install Drivers from [Expressif](https://docs.espressif.com/projects/esp-idf/en/
 Select the `ESP32 Dev Module` board.
 
 - Install the `ESP32Servo by Kevin Harrington` 3.0.8 library
+- Install the `PubSubClient3 by Nick O'Leary` 3.2.0 library
 
 Select the sketch `WheellyESP32/WheellyESP32.ino`
 
@@ -46,4 +47,4 @@ Select the sketch `CameraWebServer/CameraWebServer.ino`
 |   5 | Green  | GND         |
 
 ---
-_Release 0.8.0_
+_Release 0.9.0_
