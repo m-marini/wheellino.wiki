@@ -12,6 +12,7 @@ Select the `ESP32 Dev Module` board.
 
 - Install the `ESP32Servo by Kevin Harrington` 3.0.8 library
 - Install the `PubSubClient3 by Nick O'Leary` 3.2.0 library
+- Install the `Adafruit_VL53L0X by Adafruit` 1.2.4 library
 
 Select the sketch `WheellyESP32/WheellyESP32.ino`
 
