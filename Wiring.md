@@ -128,12 +128,5 @@
 |   4 | Yellow | RXD         |
 |   5 | Green  | GND         |
 
-## Wiring photos
-
-![Wheelly](Wheelly32-1.jpg)
-![Wheelly](Wheelly32-2.jpg)
-![Wheelly](Wheelly32-3.jpg)
-![Wheelly](Wheelly32-4.jpg)
-
 ---
 _Release 0.10.0_
