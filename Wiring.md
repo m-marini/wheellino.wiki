@@ -47,7 +47,7 @@
 |----:|--------|-------------|----:|--------|-------------|
 |   1 | White  | 12V         |   2 | Black  | Gnd         |
 |   3 |        | 12V         |   4 |        | Gnd         |
-|   5 | Blue   | 12V         |   6 | Violet | Gnd         |
+|   5 | Violet | 12V         |   6 | Blue   | Gnd         |
 
 <img src="img/Battery12V.jpg" width="200" height="150">
 <img src="img/Ctrl-J6-12V.jpg" width="200" height="150">
@@ -83,6 +83,9 @@
 |   2 | Red    | SDA         |
 |   3 | Brown  | 5V          |
 |   4 | Black  | Gnc         |
+
+<img src="img/Ctrl-J9-LCD.jpg" width="200" height="150">
+<img src="img/LCD.jpg" width="200" height="150">
 
 ### Left Motor Power Board
 
