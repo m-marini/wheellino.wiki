@@ -41,27 +41,27 @@
 <img src="img/ContactsFront.jpg" width="200" height="150">
 <img src="img/ContactsRear.jpg" width="200" height="150">
 
-###  Controller Connector  J6 - 12V
+###  Controller Connector J6 - 12V
 
-| PIN |  Color | Description |
-|----:|--------|-------------|
-|   1 | White  | 12V         |
-|   2 | Black  | Gnd         |
-|   3 | White  | 12V         |
-|   4 | Black  | Gnd         |
-|   5 | White  | 12V         |
-|   6 | Black  | Gnd         |
+| PIN |  Color | Description | PIN |  Color | Description |
+|----:|--------|-------------|----:|--------|-------------|
+|   1 | White  | 12V         |   2 | Black  | Gnd         |
+|   3 |        | 12V         |   4 |        | Gnd         |
+|   5 | Blue   | 12V         |   6 | Violet | Gnd         |
+
+<img src="img/Battery12V.jpg" width="200" height="150">
+<img src="img/Ctrl-J6-12V.jpg" width="200" height="150">
+<img src="img/Motors-Supply.jpg" width="200" height="150">
 
 ### Controller Connector J7 - 5V
 
-| PIN |  Color | Description |
-|----:|--------|-------------|
-|   1 |        | 5V          |
-|   2 |        | Gnd         |
-|   3 | White  | 5V          |
-|   4 | Black  | Gnd         |
-|   5 | Green  | 5V          |
-|   6 | Blue   | Gnd         |
+| PIN |  Color | Description | PIN |  Color | Description |
+|----:|--------|-------------|----:|--------|-------------|
+|   1 |        | 5V          |   2 |        | Gnd         |
+|   3 | White  | 5V          |   4 | Black  | Gnd         |
+|   5 | Green  | 5V          |   6 | Blue   | Gnd         |
+
+<img src="img/Ctrl-J7-5V.jpg" width="200" height="150">
 
 ### Controller Connector J8 - GY521 Gyroscope
 
