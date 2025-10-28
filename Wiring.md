@@ -35,6 +35,8 @@
 |   5 | Green  | Signal Left  |
 |   6 | Blue   | Signal Right |
 
+<img src="img/Ctrl-J4-Wheels.jpg" width="200" height="150">
+
 ### Controller Connector J5 - Contact sensors
 
 | PIN |  Color | Description |
