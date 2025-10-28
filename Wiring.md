@@ -21,6 +21,9 @@
 |   7 | Purple | RF          |
 |   8 | White  | 5V          |
 
+<img src="img/Ctrl-J3-Motors.jpg" width="200" height="150">
+<img src="img/Motors-Ctrl.jpg" width="200" height="150">
+
 ### Controller Connector J4 - Wheels sensors
 
 | PIN |  Color | Description  |
