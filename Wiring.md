@@ -32,12 +32,14 @@
 
 ### Controller Connector J5 - Contact sensors
 
-| PIN |  Color | Description |
-|----:|--------|-------------|
-| 1  | Red    | Rear        |
-| 2  | Brown  | Gnd         |
-| 3  | White  | Front       |
-| 4  | Blue   | Gnd         |
+| PIN |  Color | Description | PIN |  Color | Description |
+|----:|--------|-------------|----:|--------|-------------|
+|   1 | Red    | Rear        |   2 | Brown  | Gnd         |
+|   3 | White  | Front       |   4 | Blue   | Gnd         |
+
+<img src="img/Ctrl-J5-Contacts.jpg" width="200" height="150">
+<img src="img/ContactsFront.jpg" width="200" height="150">
+<img src="img/ContactsRear.jpg" width="200" height="150">
 
 ###  Controller Connector  J6 - 12V
 
