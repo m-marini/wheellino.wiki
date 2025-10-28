@@ -1,14 +1,5 @@
 ## Connectors
 
-### J1 - SR04 Proximity Sensor
-
-| PIN |  Color | Description |
-|----:|--------|-------------|
-|   1 | Yellow | 5V          |
-|   2 | Orange | Trigger     |
-|   3 | Red    | Echo        |
-|   4 | Brown  | Gnd         |
-
 ### J2 - Servo
 
 | PIN |  Color | Description |
