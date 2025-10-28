@@ -59,7 +59,7 @@
 |----:|--------|-------------|----:|--------|-------------|
 |   1 |        | 5V          |   2 |        | Gnd         |
 |   3 | White  | 5V          |   4 | Black  | Gnd         |
-|   5 | Green  | 5V          |   6 | Blue   | Gnd         |
+|   5 |        | 5V          |   6 |        | Gnd         |
 
 <img src="img/Ctrl-J7-5V.jpg" width="200" height="150">
 
