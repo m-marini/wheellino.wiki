@@ -6,6 +6,9 @@
 |   2 | Red    | 5V          |
 |   3 | Orange | PWM         |
 
+
+![Controller Connector J2 - Servo](img/Ctrl-J2-Servo.jpg)
+
 ### Controller Connector J3 - Motor Drivers
 
 | PIN |  Color | Description |
