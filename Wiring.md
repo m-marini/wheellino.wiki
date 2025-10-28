@@ -49,9 +49,9 @@
 |   3 |        | 12V         |   4 |        | Gnd         |
 |   5 | Violet | 12V         |   6 | Blue   | Gnd         |
 
-<img src="img/Battery12V.jpg" width="200" height="150">
 <img src="img/Ctrl-J6-12V.jpg" width="200" height="150">
 <img src="img/Motors-Supply.jpg" width="200" height="150">
+<img src="img/Battery12V.jpg" width="200" height="150">
 
 ### Controller Connector J7 - 5V
 
