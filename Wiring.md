@@ -94,12 +94,16 @@
 | OUT1 | Brown       | Orange     |
 | OUT2 | Red         | Red        |
 
+<img src="img/MotorLeft.jpg" width="200" height="150">
+
 ### Right Motor Power Board
 
 |  PIN | Board Color | MotorColor |
 |-----:|-------------|------------|
 | OUT3 | Yellow      | Red        |
 | OUT4 | Orange      | Orange     |
+
+<img src="img/MotorRight.jpg" width="200" height="150">
 
 ## ESP32 Web Cam programming
 
