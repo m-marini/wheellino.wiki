@@ -26,14 +26,11 @@
 
 ### Controller Connector J4 - Wheels sensors
 
-| PIN |  Color | Description  |
-|----:|--------|--------------|
-|   1 | Orange | 3V3 Left     |
-|   2 | White  | 3V3 Right    |
-|   3 | Yellow | Gnd Left     |
-|   4 | Purple | Gnd Right    |
-|   5 | Green  | Signal Left  |
-|   6 | Blue   | Signal Right |
+| PIN |  Color | Description  | PIN |  Color | Description  |
+|----:|--------|--------------|----:|--------|--------------|
+|   1 | Orange | 3V3 Left     |   2 | White  | 3V3 Right    |
+|   3 | Yellow | Gnd Left     |   4 | Purple | Gnd Right    |
+|   5 | Green  | Signal Left  |   6 | Blue   | Signal Right |
 
 <img src="img/Ctrl-J4-Wheels.jpg" width="200" height="150">
 
