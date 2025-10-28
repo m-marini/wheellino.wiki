@@ -59,7 +59,7 @@
 |----:|--------|-------------|----:|--------|-------------|
 |   1 |        | 5V          |   2 |        | Gnd         |
 |   3 | White  | 5V          |   4 | Black  | Gnd         |
-|   5 | Green  | 5V          |   6 | Blue   | Gnd         |
+|   5 |        | 5V          |   6 |        | Gnd         |
 
 <img src="img/Ctrl-J7-5V.jpg" width="200" height="150">
 
@@ -94,12 +94,16 @@
 | OUT1 | Brown       | Orange     |
 | OUT2 | Red         | Red        |
 
+<img src="img/MotorLeft.jpg" width="200" height="150">
+
 ### Right Motor Power Board
 
 |  PIN | Board Color | MotorColor |
 |-----:|-------------|------------|
 | OUT3 | Yellow      | Red        |
 | OUT4 | Orange      | Orange     |
+
+<img src="img/MotorRight.jpg" width="200" height="150">
 
 ## ESP32 Web Cam programming
 
@@ -123,13 +127,6 @@
 |   3 | Orange | TXD         |
 |   4 | Yellow | RXD         |
 |   5 | Green  | GND         |
-
-## Wiring photos
-
-![Wheelly](Wheelly32-1.jpg)
-![Wheelly](Wheelly32-2.jpg)
-![Wheelly](Wheelly32-3.jpg)
-![Wheelly](Wheelly32-4.jpg)
 
 ---
 _Release 0.10.0_
