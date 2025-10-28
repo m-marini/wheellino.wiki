@@ -1,6 +1,4 @@
-## Connectors
-
-### J2 - Servo
+### Controller Connector J2 - Servo
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -8,7 +6,7 @@
 |   2 | Red    | 5V          |
 |   3 | Orange | PWM         |
 
-### J3 - Motor Drivers
+### Controller Connector J3 - Motor Drivers
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -21,7 +19,7 @@
 |   7 | Purple | RF          |
 |   8 | White  | 5V          |
 
-### J4 - Wheels sensors
+### Controller Connector J4 - Wheels sensors
 
 | PIN |  Color | Description  |
 |----:|--------|--------------|
@@ -32,7 +30,7 @@
 |   5 | Green  | Signal Left  |
 |   6 | Blue   | Signal Right |
 
-### J5 - Contact sensors
+### Controller Connector J5 - Contact sensors
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -41,7 +39,7 @@
 | 3  | White  | Front       |
 | 4  | Blue   | Gnd         |
 
-### J6 - 12V
+###  Controller Connector  J6 - 12V
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -52,7 +50,7 @@
 |   5 | White  | 12V         |
 |   6 | Black  | Gnd         |
 
-### J7 - 5V
+### Controller Connector J7 - 5V
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -63,7 +61,7 @@
 |   5 | Green  | 5V          |
 |   6 | Blue   | Gnd         |
 
-### J8 - GY521 Gyroscope
+### Controller Connector J8 - GY521 Gyroscope
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -75,7 +73,7 @@
 |   6 |        | XCL         |
 |   6 |        | INT         |
 
-### J9 - LCD
+### Controller Connector J9 - LCD
 
 | PIN |  Color | Description |
 |----:|--------|-------------|
@@ -84,14 +82,14 @@
 |   3 | Brown  | 5V          |
 |   4 | Black  | Gnc         |
 
-### Left Motor Power
+### Left Motor Power Board
 
 |  PIN | Board Color | MotorColor |
 |-----:|-------------|------------|
 | OUT1 | Brown       | Orange     |
 | OUT2 | Red         | Red        |
 
-### Right Motor Power
+### Right Motor Power Board
 
 |  PIN | Board Color | MotorColor |
 |-----:|-------------|------------|
