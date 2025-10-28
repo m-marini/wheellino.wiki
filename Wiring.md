@@ -10,16 +10,12 @@
 
 ### Controller Connector J3 - Motor Drivers
 
-| PIN |  Color | Description |
-|----:|--------|-------------|
-|   1 | Brown  | LF          |
-|   2 | Red    | 5V          |
-|   3 | Orange | LB          |
-|   4 | Yellow | Gnd         |
-|   5 | Green  | RB          |
-|   6 | Blue   | Gnd         |
-|   7 | Purple | RF          |
-|   8 | White  | 5V          |
+| PIN |  Color | Description | PIN |  Color | Description |
+|----:|--------|-------------|----:|--------|-------------|
+|   1 | Brown  | LF          |   2 | Red    | 5V          |
+|   3 | Orange | LB          |   4 | Yellow | Gnd         |
+|   5 | Green  | RB          |   6 | Blue   | Gnd         |
+|   7 | Purple | RF          |   8 | White  | 5V          |
 
 <img src="img/Ctrl-J3-Motors.jpg" width="200" height="150">
 <img src="img/Motors-Ctrl.jpg" width="200" height="150">
