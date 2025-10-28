@@ -6,9 +6,7 @@
 |   2 | Red    | 5V          |
 |   3 | Orange | PWM         |
 
-<img src="img/Ctrl-J2-Servo.jpg" width="200" height="100">
-
-![Controller Connector J2 - Servo](img/Ctrl-J2-Servo.jpg)__
+<img src="img/Ctrl-J2-Servo.jpg" width="200" height="150">
 
 ### Controller Connector J3 - Motor Drivers
 
