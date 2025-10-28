@@ -85,7 +85,7 @@
 |   4 | Black  | Gnc         |
 
 <img src="img/Ctrl-J9-LCD.jpg" width="200" height="150">
-<img src="img/LCD.jpg" width="200" height="150">
+<img src="img/LCD.jpg" width="200" height="150">-
 
 ### Left Motor Power Board
 
@@ -94,6 +94,7 @@
 | OUT1 | Brown       | Orange     |
 | OUT2 | Red         | Red        |
 
+<img src="img/Motors-Left.jpg" width="200" height="150">
 <img src="img/MotorLeft.jpg" width="200" height="150">
 
 ### Right Motor Power Board
@@ -103,6 +104,7 @@
 | OUT3 | Yellow      | Red        |
 | OUT4 | Orange      | Orange     |
 
+<img src="img/Motors-Right.jpg" width="200" height="150">
 <img src="img/MotorRight.jpg" width="200" height="150">
 
 ## ESP32 Web Cam programming
