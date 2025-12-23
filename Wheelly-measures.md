@@ -1,106 +1,67 @@
 The `WheellyMeasures32` sketch measures the speed of the wheels at a given engine power.
-Communication with the outside takes place through the WiFi module on telnet port 22.
+Communication with the outside takes place through the Mqtt protocol.
 
-There are two tests:
+## Queues
 
-## Power test
+Communication with Wheelly occurs via MQTT queues.
+The device identifier dependos on ESP32 mac address, in my board is `xxxx`
 
-The test consists of an increasing ramp of motor power from zero to the set value for the first half of the test followed by a decreasing ramp in the second half.
+### Command queues
 
-The commands to start the test is:
+A queue is available for commands.
 
-```
-pw <duration> <max left power> <max right power>
-```
+`cmd/wheelly/#/v0/test`
 
-`duration` is the duration of test in ms in the range between 1 and 60000
-
-`max left power` and `max right power` are the maximum powers applied to the left and rightmotors respectively in the range between -255 and 255.
-
-## Friction Test
-
-The test consists of an increasing ramp of motor power from zero until the wheel sensors activate for a thresold pulses number and than ramp down to zero
-
-The commands to start the test is:
+The commands to start the test is the message:
 
 ```
-fr <stepInterval> <pulseThreshold> <left direction> <right direction>
+<left-max-power>,<left-step-up-interval>,<left-step-up-power>,<left-step-down-interval>,<left-step-down-power>,<right-max-power>,<right-step-up-interval>,<right-step-up-power>,<right-step-down-interval>,<right-step-down-power>
 ```
+where parameters for left and right motors are
 
-`stepInterval` is the interval (ms) between each increment/decrement of power in the range 1 and 1000.
+- `<*-max-power>` is the maximum test power (-255...255)
+- `<*-step-up-interval>` is the interval between step power increment (ms)
+- `<*-step-up-power>` is the step power increment change (0...255)
+- `<*-step-down-interval>` is the interval between step power decrement(ms)
+- `<*-step-down-power>` is the step power decrement change (0...255)
 
-`pulseThreshold` is the number of pulses above which the test ramp down the power in the range between 1 and 1000
+The test starts with power 0 and increments the power by step up increment at step up intervals till the power reaches the maximum test power.
+Then the power is decremented by step down increment at step down intervals till the power reaches the 0 values.
+The test are aborted if the contacts sensor is activate.
 
-`left direction` and `right direction` are the direction of the left and right motors respectively in the range between -1 and 1.
+The command queue has two associated queues: one for the response
 
-## Response
+`cmd/wheelly/#/v0/resp`
 
-In response, the robot sends the `started`, `completed` signals and the report of the wheel movement sensor measurements.
+the response message are the `ok` string.
 
-the signal report contains the sequence of start, data and end records:
+and one for errors
 
-```
-ls <number of right sensor samples>
-ld <sample index> <elapsed time> <number of pulses>
-...
-le
-rs <number of right sensor samples>
-rd <sample index> <elapsed time> <number of pulses>
-...
-re
-```
+`cmd/wheelly/#/v0/err`
 
-Each data record `ld `and `rd` contains the sample index starting from 0, the time elapsed since the start of the test, the number of pulses received and the applied motor power.
+with error description string.
 
-E.g.
-```
-start 1000 255 255
-started
-completed
-ls 3
-ld 0 10 1 1
-ld 1 15 1 10
-ld 2 23 1 1
-le
-rs 4
-rd 0 9 1 1
-rd 1 13 1 10
-rd 2 19 1 10
-rd 3 25 1 1
-re
-```
+### Data queue
 
-## Interruptions
+A data queue is also available
 
-If the robot comes into contact with an obstacle the test is interrupted with the signal
+`sens/wheelly/#/v0/test`
+
+The robot sends the report message at each power changes or motor sensors changes or in case of test abort.
+When test is not running the report messages are sent every 500 ms.
+
+the report message are
 
 ```
-!! Stopped for <rear>, <front> contacts
+<test-time>,<test-execution>,<left-power>,<right-power>,<left-pulses>>,<right-pulses>,<front-sensor>,<rear-sensor>,<front-distance>,<rear-distance>
 ```
 
-If the signal buffers robot comes into contact with an obstacle the test is interrupted with the signal
-
-```
-!! Stopped for <rear>, <front> contacts
-```
-
-if the signal buffers overflow the test is aborted with the signal
-
-```
-!! <Right | Left> buffer overflow
-```
-
-In case of interruption no report is sent.
-
-## Halt Command
-
-```
-ha
-```
-
-Halts the current test.
-
-In response, the robot sends the `stopped` signals and no report is sent.
+- `<test-time>` the time since the start of test (0 if test is not running)
+- `<test-execution>` 1 if test is running
+- `<left-power>,<right-power>` left and right power
+- `<left-pulses>>,<right-pulses>` left and right pulses since the start of test
+- `<front-sensor>,<rear-sensor>` 0 if contact sensors are active
+- `<front-distance>,<rear-distance>` the lidar front and rear measured distance (mm)
 
 ---
-_Release 0.7.0_
+_Release 0.10.0_
