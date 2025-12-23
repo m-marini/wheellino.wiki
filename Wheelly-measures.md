@@ -8,11 +8,11 @@ The device identifier dependos on ESP32 mac address, in my board is `xxxx`
 
 ### Command queues
 
-A queue is available for commands.
+The command queue
 
-`cmd/wheelly/#/v0/test`
+`cmd/wheelly/<device-id>/v0/test`
 
-The commands to start the test is the message:
+is available for starting the test. The message is:
 
 ```
 <left-max-power>,<left-step-up-interval>,<left-step-up-power>,<left-step-down-interval>,<left-step-down-power>,<right-max-power>,<right-step-up-interval>,<right-step-up-power>,<right-step-down-interval>,<right-step-down-power>
@@ -35,21 +35,23 @@ The test are aborted if the contacts sensor is activate.
 
 The command queue has two associated queues: one for the response
 
-`cmd/wheelly/#/v0/resp`
+`cmd/wheelly/<device-id>/v0/resp`
 
 the response message are the `ok` string.
 
 and one for errors
 
-`cmd/wheelly/#/v0/err`
+`cmd/wheelly/<device-id>/v0/err`
 
 with error description string.
 
 ### Data queue
 
-A data queue is also available
+The data queue
 
-`sens/wheelly/#/v0/test`
+`sens/wheelly/<device-id>/v0/test`
+
+is available to read the test report.
 
 The robot sends the report message at each power changes or motor sensors changes or in case of test abort.
 When test is not running the report messages are sent every 500 ms.
