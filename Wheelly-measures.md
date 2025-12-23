@@ -17,6 +17,10 @@ The commands to start the test is the message:
 ```
 <left-max-power>,<left-step-up-interval>,<left-step-up-power>,<left-step-down-interval>,<left-step-down-power>,<right-max-power>,<right-step-up-interval>,<right-step-up-power>,<right-step-down-interval>,<right-step-down-power>
 ```
+E.g.
+```
+255,10,1,10,-1,-255,10,-1,10,1
+```
 where parameters for left and right motors are
 
 - `<*-max-power>` is the maximum test power (-255...255)
