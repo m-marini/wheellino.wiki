@@ -4,13 +4,13 @@ Communication with the outside takes place through the Mqtt protocol.
 ## Queues
 
 Communication with Wheelly occurs via MQTT queues.
-The device identifier dependos on ESP32 mac address, in my board is `xxxx`
+The device identifier dependos on ESP32 mac address, in my board is `e05a1b66f89c`
 
 ### Command queues
 
 The command queue
 
-`cmd/wheelly/<device-id>/v0/test`
+`cmd/wheelly/e05a1b66f89c/v0/test`
 
 is available for starting the test. The message is:
 
@@ -35,13 +35,13 @@ The test are aborted if the contacts sensor is activate.
 
 The command queue has two associated queues: one for the response
 
-`cmd/wheelly/<device-id>/v0/resp`
+`cmd/wheelly/e05a1b66f89c/v0/resp`
 
 the response message are the `ok` string.
 
 and one for errors
 
-`cmd/wheelly/<device-id>/v0/err`
+`cmd/wheelly/e05a1b66f89c/v0/err`
 
 with error description string.
 
@@ -49,7 +49,7 @@ with error description string.
 
 The data queue
 
-`sens/wheelly/<device-id>/v0/test`
+`sens/wheelly/e05a1b66f89c/v0/test`
 
 is available to read the test report.
 
