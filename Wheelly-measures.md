@@ -15,22 +15,22 @@ The command queue
 is available for starting the test. The message is:
 
 ```
-<left-max-power>,<left-step-up-interval>,<left-step-up-power>,<left-step-down-interval>,<left-step-down-power>,<right-max-power>,<right-step-up-interval>,<right-step-up-power>,<right-step-down-interval>,<right-step-down-power>
+<left-max-power>,<left-acceleration-interval>,<left-acceleration-power>,<left-deceleration-interval>,<left-deceleration-power>,<right-max-power>,<right-acceleration-interval>,<right-acceleration-power>,<right-deceleration-interval>,<right-deceleration-power>
 ```
 E.g.
 ```
-255,10,1,10,-1,-255,10,-1,10,1
+255,10,1,10,1,-255,10,1,10,1
 ```
 where parameters for left and right motors are
 
 - `<*-max-power>` is the maximum test power (-255...255)
-- `<*-step-up-interval>` is the interval between step power increment (ms)
-- `<*-step-up-power>` is the step power increment change (0...255)
-- `<*-step-down-interval>` is the interval between step power decrement(ms)
-- `<*-step-down-power>` is the step power decrement change (0...255)
+- `<*-acceleration-interval>` is the interval between step power increment (ms)
+- `<*-acceleration-power>` is the step power increment change (0...255)
+- `<*-deceleration-interval>` is the interval between step power decrement(ms)
+- `<*-deceleration-power>` is the step power decrement change (0...255)
 
-The test starts with power 0 and increments the power by step up increment at step up intervals till the power reaches the maximum test power.
-Then the power is decremented by step down increment at step down intervals till the power reaches the 0 values.
+The test starts with power 0 and increments the power by acceleration increment at acceleration intervals till the power reaches the maximum test power.
+Then the power is decremented by deceleration power at deceleration intervals till the power reaches the 0 values.
 The test are aborted if the contacts sensor is activate.
 
 The command queue has two associated queues: one for the response
