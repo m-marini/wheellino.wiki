@@ -1,47 +1,46 @@
-The motor controller provides power supply to the motor to keep the speed at desired value.
+The motor controller provides voltage supply to the motor to keep the speed at desired value.
 
-By measuring the speed for a given power output we obtain the function shown in the figure.
 
-![Speed y power](Speed-by-power.png)
+By measuring the speed for a given voltage output we obtain the function shown in the figure.
 
-We can see that starting from a stationary robot, by increasing the power, the robot moves only when the power exceeds the $P_1$ threshold and overcomes stiction up to the maximum speed $\omega_2$ corresponding to the maximum power $P_2$.
+![Speed by voltage](Speed-by-power.png)
 
-On the other hand, when we start from the moving robot and decrease the power, the robot stops when the power drops below the $P_0$ threshold due to the effect of dynamic friction.
+We can see that starting from a stationary robot, by increasing the voltage, the robot moves only when the power exceeds the $V_1$ threshold and overcomes stiction up to the maximum speed $\omega_2$ corresponding to the maximum voltage $V_X$.
+
+On the other hand, when we start from the moving robot and decrease the voltage, the robot stops when the voltage drops below the $V_0$ threshold due to the effect of dynamic friction.
 
 So we have to distinguish two engine control situations.
 
 ### Stationary robot
 
-When the robot is stopped, the power to be delivered must overcome the stiction, therefore it must be greater than $P_1$.
+When the robot is stopped, the voltage to be delivered must overcome the stiction, therefore it must be greater than $V_1$.
 
 ### Moving robot
 
-When the robot is moving, the power to be delivered must overcome the dinamic friction, therefore it must be greater than $P_0$..
+When the robot is moving, the voltage to be delivered must overcome the dinamic friction, therefore it must be greater than $V_0$.
 
 ### TCS - Traction Control System
 
 The power control takes place with a feedback system from the measured speed.
 
-The real power applied $P$ is composed by two factors:
+The real voltage applied $V$ is composed by two factors:
 
-- the feedback power $P_F$ 
-- the theoretical power $P_T$.
+- the feedback power $V_F$ 
+- the theoretical voltage $V_T$.
 
 #### ASR (Anti-slip Regulation)
 
-To avoid too high accelerations which would make the wheels slip, power speed variation is limited to value $\pm A$ using the $asr$ function that return the power changes given the computed power variation and the time interval
+To avoid too high accelerations which would make the wheels slip, voltage speed variation is limited to value $\pm A$ using the $asr$ function that return the voltage changes given the computed voltage variation and the time interval
 
 $asr(x, \Delta t) = \min(\max(x, -A \cdot \Delta t), A \cdot \Delta t)$
 
-#### Theoretical Power Function
+#### Theoretical Voltage Function
 
-The theoretical power function $f(x)$ is define as
+The theoretical voltage function $f(x)$ is define as
 
-$f(x) = P_{th} + m \cdot x$
+$f(x) = m \cdot x$
 
-with $P_{th}$ the minimum supplied power to overcome the friction ( $P_0$ if $\omega(t) > 0$, $P_1$ if $\omega(t) = 0$ )
-
-Both $m$ and $P_{th}$ are defined differently for positive and negative speeds.
+$m$ is defined differently for positive and negative speeds (forward and backward movement).
 
 #### Real power function
 
@@ -49,19 +48,26 @@ Given:
 
 - $x(t)$ the required speed,
 - $\omega(t)$ the measured speed,
-- $P(t)$ the power applied
+- $V(t)$ the voltage applied
 - $\mu$ the feedback factor,
-- $\alpha$ the theoretical power factor $(0, \dots, 1)$
 
-we can compute the real power applied to the motor for positive speed:
+we can compute the real voltage applied to the motor:
 
-$\Delta P(t) = asr \left( \mu \cdot [x(t) - \omega(t)] \cdot \Delta t + \alpha \cdot [f(x) - P(t)] \cdot \Delta t, A \Delta t \right)$
+$V'(t + \Delta t) = m \cdot x(t) + \mu \cdot V(t) \cdot [x(t) - \omega(t)] \cdot \Delta t $
 
-$P(t + \Delta t) = \max(P(t) + \Delta P(t), P_{th})$
+and the voltage differential limited by asr
 
-### Inverse movement
+$\Delta V'(t) = asr(V(t + \Delta t) - V(t), \Delta t) = asr(m \cdot x(t) - V(t) + \mu \cdot [x(t) - \omega(t)] \cdot \Delta t, \Delta t) $
 
-The same principle applies for movement in the opposite direction bearing in mind that the parameters $P_0, P_1, \mu, m$ could be different due to the asymmetry of the robot physics.
+then the output voltage shuld not be less then threshold voltage so for forward movement
+
+$V(t + \Delta t) = \max(V'(t+\Delta t), V_{th}) $
+
+and for backward movement
+
+$V(t + \Delta t) = \min(V'(t+\Delta t), V_{th}) $
+
+---
 
 ### Implementation
 
@@ -138,4 +144,4 @@ $\Delta P(t) = asr(\Delta P_T(t) + \Delta P_F(t), \Delta t)$
 $P(t) = \max \left( P(t) + \Delta P(t)), P_{th} \right)$
 
 ---
-_Release 0.7.0_
+_Release 0.10.0_
