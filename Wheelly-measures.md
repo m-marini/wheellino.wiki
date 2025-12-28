@@ -59,7 +59,7 @@ When test is not running the report messages are sent every 500 ms.
 the report message are
 
 ```
-<test-time>,<test-execution>,<left-power>,<right-power>,<left-pulses>>,<right-pulses>,<front-sensor>,<rear-sensor>,<front-distance>,<rear-distance>
+<test-time>,<test-execution>,<left-power>,<right-power>,<left-pulses>>,<right-pulses>,<front-sensor>,<rear-sensor>,<front-distance>,<rear-distance>,<supply>
 ```
 
 - `<test-time>` the time since the start of test (0 if test is not running)
@@ -68,6 +68,7 @@ the report message are
 - `<left-pulses>>,<right-pulses>` left and right pulses since the start of test
 - `<front-sensor>,<rear-sensor>` 0 if contact sensors are active
 - `<front-distance>,<rear-distance>` the lidar front and rear measured distance (mm)
+- `supply` the supply sensor (u)
 
 ---
 _Release 0.10.0_
