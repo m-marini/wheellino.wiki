@@ -143,5 +143,21 @@ $\Delta P(t) = asr(\Delta P_T(t) + \Delta P_F(t), \Delta t)$
 
 $P(t) = \max \left( P(t) + \Delta P(t)), P_{th} \right)$
 
+#### PWM factor
+
+The real voltage applied depend by the motor battery voltage and the PWM factor (Pulse Width Modulation).
+
+Let $V_s$ be the motor battery voltage sampled by sensor and $p = 0 \dots 255$ the PWM factor.
+
+Then
+
+$V(t) = V_s(t) \cdot \frac{p(t)}{255}$
+
+and
+
+$p(t) = 255 \cdot \frac{V(t)}{V_s(t)} $
+
+
+
 ---
 _Release 0.10.0_
