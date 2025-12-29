@@ -50,17 +50,17 @@ Given:
 - $\omega(t)$ the measured speed,
 - $V(t)$ the voltage applied
 - $\mu$ the feedback factor,
-- $\alpha$ the integrator factor $0 \le \alpha \le 1$ (0 = no time integration),
+- $\alpha$ the merge factor $0 \le \alpha \le 1$ (0 = theoretical only, 1 = feedback only),
 
 we can compute the real voltage applied to the motor:
 
 $f(x, \omega) = \mu \cdot [x - \omega]$
 
-$V'(t + \Delta t) = v(x(t)) + f(x(t), \omega(t)) \cdot \Delta t + \alpha  V'(t) $
+$V'(t + \Delta t) = (1 - \alpha) \cdot v(x(t)) + \alpha \cdot [f(x(t), \omega(t)) \cdot \Delta t + V'(t)] $
 
 the voltage differential is 
 
-$\Delta V'(t) = V'(t + \Delta t) - V(t) = v(x(t)) + f(x(t), \omega(t)) \cdot \Delta t + (\alpha - 1) \cdot V'(t) $
+$\Delta V'(t) = V'(t + \Delta t) - V(t) = (1 - \alpha) \cdot( v(x(t)) - V'(t)) + \alpha \cdot f(x(t), \omega(t)) \cdot \Delta t$
 
 the ASR limited voltage differential is 
 
@@ -121,9 +121,9 @@ $\mu_{max} = \frac{2500 \cdot 10^6}{100} = 25 \times 10^{6} \frac{mu}{pps \cdot 
 
 The differential voltage is
 
-$\Delta V'(t) = v(x(t)) + f(x(t), \omega(t)) \cdot \Delta t + \frac{(\alpha - 100) \cdot V'(t)}{100} $
+$\Delta V'(t) = \frac{(100 - \alpha) [v(x(t)) - V'(t)] + \alpha \cdot f(x(t), \omega(t)) \cdot \Delta t}{100} $
 
-where $0 \le \alpha \le 100$ is in integrator factor.
+where $0 \le \alpha \le 100$ is the merge factor.
 
 #### ASR Function Implementation
 
