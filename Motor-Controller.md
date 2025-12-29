@@ -25,22 +25,22 @@ The power control takes place with a feedback system from the measured speed.
 
 The real voltage applied $V$ is composed by two factors:
 
-- the feedback power $V_F$ 
-- the theoretical voltage $V_T$.
+- the feedback voltage $f(x(t), \omega(t)$ 
+- the theoretical voltage $v(x(t))$.
 
 #### ASR (Anti-slip Regulation)
 
 To avoid too high accelerations which would make the wheels slip, voltage speed variation is limited to value $\pm A$ using the $asr$ function that return the voltage changes given the computed voltage variation and the time interval
 
-$asr(x, \Delta t) = \min(\max(x, -A \cdot \Delta t), A \cdot \Delta t)$
+$asr(v, \Delta t) = \min(\max(v, -A \cdot \Delta t), A \cdot \Delta t)$
 
 #### Theoretical Voltage Function
 
-The theoretical voltage function $f(x)$ is define as
+The theoretical voltage function $v(x)$ is define as
 
-$f(x) = m \cdot x$
+$v(x) = m \cdot x$
 
-$m$ is defined differently for positive and negative speeds (forward and backward movement).
+$m$ is defined differently for positive and negative speeds (forward and backward movement) due to different robot physical.
 
 #### Real power function
 
@@ -50,24 +50,29 @@ Given:
 - $\omega(t)$ the measured speed,
 - $V(t)$ the voltage applied
 - $\mu$ the feedback factor,
+- $\alpha$ the integrator factor $0 \le \alpha \le 1$ (0 = no time integration),
 
 we can compute the real voltage applied to the motor:
 
-$V'(t + \Delta t) = m \cdot x(t) + \mu \cdot V(t) \cdot [x(t) - \omega(t)] \cdot \Delta t $
+$f(x, \omega) = \mu \cdot [x - \omega]$
 
-and the voltage differential limited by asr
+$V'(t + \Delta t) = v(x(t)) + f(x(t), \omega(t)) \cdot \Delta t + \alpha  V'(t) $
 
-$\Delta V'(t) = asr(V(t + \Delta t) - V(t), \Delta t) = asr(m \cdot x(t) - V(t) + \mu \cdot [x(t) - \omega(t)] \cdot \Delta t, \Delta t) $
+the voltage differential is 
 
-then the output voltage shuld not be less then threshold voltage so for forward movement
+$\Delta V'(t) = V'(t + \Delta t) - V(t) = v(x(t)) + f(x(t), \omega(t)) \cdot \Delta t + (\alpha - 1) \cdot V'(t) $
 
-$V(t + \Delta t) = \max(V'(t+\Delta t), V_{th}) $
+the ASR limited voltage differential is 
+
+$\Delta V_{asr}(t) = asr(\Delta V', \Delta t)$
+
+then the output voltage should not be less then threshold voltage so for forward movement
+
+$V(t + \Delta t) = \max(V(t) + \Delta V_{asr}(t), V_0) $
 
 and for backward movement
 
-$V(t + \Delta t) = \min(V'(t+\Delta t), V_{th}) $
-
----
+$V(t + \Delta t) = \min(V(t) + \Delta V_{asr}(t), V_0) $
 
 ### Implementation
 
@@ -77,7 +82,7 @@ The implementation takes place through numerical calculation with long integers 
 
 The implementation of the theoretical power function is modified to achieve easier parameterization
 
-$f(x) = \frac{(V_x) \cdot x}{s_m}$
+$v(x) = \frac{(V_x) \cdot x}{s_m}$
 
 where $s_m=120$ is the scaling factor equal to the reference speed and $V_x$ expresses the theoretical voltage to run at reference speed
 
@@ -110,33 +115,35 @@ The maximum value is when $\Delta V_x = 255 u$ in the minimum time interval $\De
 
 $A_{max} = \frac{255}{100} = 2.55 \frac{u}{ms} = 2550 \frac{u}{s}$
 
-#### Feedback Power Implementation
+#### Feedback Voltage Implementation
 
-$\Delta \omega(t) = x(t) - \omega(t)$
+$f(x, \omega) = \frac{\mu [x - \omega]}{s_\mu}$
 
-$\Delta V_F(t) = \frac{\mu \cdot \Delta \omega(t) \cdot \Delta t}{s_\mu}$
+conversely
 
-$\mu = \frac{\Delta V_F(t) \cdot s_\mu}{\Delta \omega(t) \cdot \Delta t}$
+$\mu = \frac{f(x, \omega) \cdot s_\mu}{x - \omega}$
 
-The minimum value of $\mu$ is when there is a change in the voltage of the minimum unit $\Delta V_F(t)=1 u$ for the maximum speed $\Delta \omega(t) = 120 pps$ in the minimum time interval $\Delta t = 100 ms$
+The minimum value of $\mu$ is when there is a change in the voltage of the minimum unit $f(x, \omega)=1 u$ for the maximum differential speed $\Delta \omega(t) = 120 pps$ in the minimum time interval $\Delta t = 100 ms$
 
-$\mu_{min} = \frac{1}{12} \times 10^{-3} \frac{u}{pps \cdot ms} \approx 83 \times 10^{-6} \frac{u}{pps \cdot ms} \approx 83 \frac{mu}{pps \cdot s} $
+$\mu_{min} = \frac{1}{120} \times 10^{-3} \frac{u}{pps \cdot ms} \approx 83 \times 10^{-6} \frac{u}{pps \cdot ms} \approx 83 \frac{mu}{pps \cdot s} $
 
 Setting $s_\mu = 10^6$ we can represent $\mu$ as integer of milliunit per pps per second therefore
 
-$\Delta V_F(t) = \frac{\mu \cdot \Delta \omega \Delta t}{10^6}$
+$f(x, \omega) = \frac{\mu \cdot [x - \omega] \Delta t}{10^6}$
 
-The maximum value is obtained when there is the maximum voltage variation $\Delta V_F(t)=2500 u$ for the minimum speed $\Delta \omega(t) = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
+The maximum value is obtained when there is the maximum voltage variation $\f(x, \omega)=2500 u$ for the minimum speed $\Delta \omega(t) = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
 
 $\mu_{max} = \frac{2500 \cdot 10^6}{100} = 25 \times 10^{6} \frac{mu}{pps \cdot s} $
 
 #### Real voltage implementation
 
-Finally
+Finally for forward movement
 
-$\Delta V'(t) = asr(\Delta V(t+\Delta t), \Delta t) $
+$V(t + \Delta t) = \max(V(t) + \Delta V_{asr}(t), V_0) $
 
-$\Delta V(t + \Delta t)= \frac{(V_x) \cdot x}{s_m}$
+and for backward movement
+
+$V(t + \Delta t) = \min(V(t) + \Delta V_{asr}(t), V_0) $
 
 There are different $V_0$ parameters for the difference motor motions:
 
