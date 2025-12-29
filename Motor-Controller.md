@@ -97,24 +97,6 @@ There are different $V_x$ parameters for the difference motor motions:
 - `RIBX` Right motor moving backward from stationary speed
 - `RDBX` Right motor moving backward from moving speed
 
-#### ASR Function Implementation
-
-$asr(x, \Delta t) = \min(\max(x, -\Delta V_x), \Delta V_x) $
-
-$\Delta V_x = \frac{A}{s_a} \cdot \Delta t$
-
-$A = \frac{\Delta V_x \cdot s_a}{\Delta t}$
-
-The minimum value of $A$ is when $\Delta V_x = 1 u$ in the minimum time interval $\Delta t = 100 ms$
-
-$A_{min} = \frac{1}{100} = 10 \times 10^{-3} \frac{u}{ms} = 10 \frac{u}{s}$
-
-Setting $s_a=1000$ we can represent $A$ as integers of units per second.
-
-The maximum value is when $\Delta V_x = 255 u$ in the minimum time interval $\Delta t = 100 ms$
-
-$A_{max} = \frac{255}{100} = 2.55 \frac{u}{ms} = 2550 \frac{u}{s}$
-
 #### Feedback Voltage Implementation
 
 $f(x, \omega) = \frac{\mu [x - \omega]}{s_\mu}$
@@ -134,6 +116,36 @@ $f(x, \omega) = \frac{\mu \cdot [x - \omega] \Delta t}{10^6}$
 The maximum value is obtained when there is the maximum voltage variation $\f(x, \omega)=2500 u$ for the minimum speed $\Delta \omega(t) = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
 
 $\mu_{max} = \frac{2500 \cdot 10^6}{100} = 25 \times 10^{6} \frac{mu}{pps \cdot s} $
+
+#### Differential voltage
+
+The differential voltage is
+
+$\Delta V'(t) = v(x(t)) + f(x(t), \omega(t)) \cdot \Delta t + \frac{(\alpha - 100) \cdot V'(t)}{100} $
+
+where $0 \le \alpha \le 100$ is in integrator factor.
+
+#### ASR Function Implementation
+
+$asr(x, \Delta t) = \min(\max(x, -\Delta V_x), \Delta V_x) $
+
+$\Delta V_x = \frac{A}{s_a} \cdot \Delta t$
+
+$A = \frac{\Delta V_x \cdot s_a}{\Delta t}$
+
+The minimum value of $A$ is when $\Delta V_x = 1 u$ in the minimum time interval $\Delta t = 100 ms$
+
+$A_{min} = \frac{1}{100} = 10 \times 10^{-3} \frac{u}{ms} = 10 \frac{u}{s}$
+
+Setting $s_a=1000$ we can represent $A$ as integers of units per second.
+
+The maximum value is when $\Delta V_x = 255 u$ in the minimum time interval $\Delta t = 100 ms$
+
+$A_{max} = \frac{255}{100} = 2.55 \frac{u}{ms} = 2550 \frac{u}{s}$
+
+The asr differential voltage is
+
+$\Delta V_{asr} = asr(\Delta V'(t), \Delta t) $
 
 #### Real voltage implementation
 
