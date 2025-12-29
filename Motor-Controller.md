@@ -71,77 +71,83 @@ $V(t + \Delta t) = \min(V'(t+\Delta t), V_{th}) $
 
 ### Implementation
 
-The implementation takes place through numerical calculation with long integers therefore we must use some scaling factors for the $\alpha, \mu, m$ factors.
+The implementation takes place through numerical calculation with long integers therefore we must use some scaling factors for the $A, \mu, m$ factors.
 
 #### Theoretical Function Implementation
 
 The implementation of the theoretical power function is modified to achieve easier parameterization
 
-$f(x) = P_1 + \frac{(P_x-P_1) \cdot x}{s_m}$
+$f(x) = \frac{(V_x) \cdot x}{s_m}$
 
-where $s_m=120$ is the scaling factor equal to the maximum speed and $P_x$ expresses the theoretical power to run at maximum speed
+where $s_m=120$ is the scaling factor equal to the reference speed and $V_x$ expresses the theoretical voltage to run at reference speed
+
+There are different $V_x$ parameters for the difference motor motions:
+
+- `LIFX` Left motor moving forward from stationary speed
+- `LDFX `Left motor moving forward from moving speed
+- `LIBX `Left motor moving backward from stationary speed
+- `LDBX` Left motor moving backward from moving speed
+- `RIFX` Right motor moving forward from stationary speed
+- `RDFX` Right motor moving forward from moving speed
+- `RIBX` Right motor moving backward from stationary speed
+- `RDBX` Right motor moving backward from moving speed
 
 #### ASR Function Implementation
 
-$asr(x, \Delta t) = \min(\max(x, -P_x(\Delta t), P_x(\Delta t)) $
+$asr(x, \Delta t) = \min(\max(x, -\Delta V_x), \Delta V_x) $
 
-$P_x(\Delta t) = \frac{A \cdot \Delta t}{s_a}$
+$\Delta V_x = \frac{A}{s_a} \cdot \Delta t$
 
-$A = \frac{P_x \cdot s_a}{\Delta t}$
+$A = \frac{\Delta V_x \cdot s_a}{\Delta t}$
 
-The minimum value of $A$ is when $P_x = 1 u$ in the minimum  time interval $\Delta t = 100 ms$
+The minimum value of $A$ is when $\Delta V_x = 1 u$ in the minimum time interval $\Delta t = 100 ms$
 
 $A_{min} = \frac{1}{100} = 10 \times 10^{-3} \frac{u}{ms} = 10 \frac{u}{s}$
 
 Setting $s_a=1000$ we can represent $A$ as integers of units per second.
 
-The maximum value is when $P_x = 255 u$ in the minimum time interval $\Delta t = 100 ms$
+The maximum value is when $\Delta V_x = 255 u$ in the minimum time interval $\Delta t = 100 ms$
 
 $A_{max} = \frac{255}{100} = 2.55 \frac{u}{ms} = 2550 \frac{u}{s}$
-
-The empirical value measured is
-
-$A_{emp} \approx 160 \frac{u}{s}$
 
 #### Feedback Power Implementation
 
 $\Delta \omega(t) = x(t) - \omega(t)$
 
-$\Delta P_F(t) = \frac{\mu \cdot \Delta \omega(t) \cdot \Delta t}{s_\mu}$
+$\Delta V_F(t) = \frac{\mu \cdot \Delta \omega(t) \cdot \Delta t}{s_\mu}$
 
-$\mu = \frac{\Delta P_F(t) \cdot s_\mu}{\Delta \omega(t) \cdot \Delta t}$
+$\mu = \frac{\Delta V_F(t) \cdot s_\mu}{\Delta \omega(t) \cdot \Delta t}$
 
-The minimum value of $\mu$ is when there is a change in the power of the minimum unit $\Delta P_F(t)=1 u$ for the maximum speed $\Delta \omega(t) = 120 pps$ in the minimum time interval $\Delta t = 100 ms$
+The minimum value of $\mu$ is when there is a change in the voltage of the minimum unit $\Delta V_F(t)=1 u$ for the maximum speed $\Delta \omega(t) = 120 pps$ in the minimum time interval $\Delta t = 100 ms$
 
 $\mu_{min} = \frac{1}{12} \times 10^{-3} \frac{u}{pps \cdot ms} \approx 83 \times 10^{-6} \frac{u}{pps \cdot ms} \approx 83 \frac{mu}{pps \cdot s} $
 
 Setting $s_\mu = 10^6$ we can represent $\mu$ as integer of milliunit per pps per second therefore
 
-$\Delta P_F(t) = \frac{\mu \cdot \Delta \omega \Delta t}{10^6}$
+$\Delta V_F(t) = \frac{\mu \cdot \Delta \omega \Delta t}{10^6}$
 
-The maximum value is obtained when there is the maximum power variation $\Delta P_F(t)=255 u$ for the minimum speed $\Delta \omega(t) = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
+The maximum value is obtained when there is the maximum voltage variation $\Delta V_F(t)=2500 u$ for the minimum speed $\Delta \omega(t) = 1 pps$ in the minimum time interval $\Delta t = 100 ms $
 
-$\mu_{max} = \frac{255 \cdot 10^6}{100} = 2.55 \times 10^{6} \frac{mu}{pps \cdot s} $
+$\mu_{max} = \frac{2500 \cdot 10^6}{100} = 25 \times 10^{6} \frac{mu}{pps \cdot s} $
 
-The empirical value measured is
+#### Real voltage implementation
 
-$\mu_{emp} \approx 20 \times 10^3 \frac{mu}{pps \cdot s} $
+Finally
 
+$\Delta V'(t) = asr(\Delta V(t+\Delta t), \Delta t) $
 
-#### Theoretical Power Implementation
+$\Delta V(t + \Delta t)= \frac{(V_x) \cdot x}{s_m}$
 
-$\Delta P_T(t) = \frac{\alpha \cdot [f(x(t)) - P(t)]}{s_\alpha}$
+There are different $V_0$ parameters for the difference motor motions:
 
-where $s_\alpha = 100$ is the scaling factor so that $\alpha$ goes from 0 (no $P_T$ component) to 100 (full $P_T$ component)
-
-
-#### Real power implementation
-
-Finnally
-
-$\Delta P(t) = asr(\Delta P_T(t) + \Delta P_F(t), \Delta t)$
-
-$P(t) = \max \left( P(t) + \Delta P(t)), P_{th} \right)$
+- `LIF0` Left motor moving forward from stationary speed
+- `LDF0 `Left motor moving forward from moving speed
+- `LIB0 `Left motor moving backward from stationary speed
+- `LDB0` Left motor moving backward from moving speed
+- `RIF0` Right motor moving forward from stationary speed
+- `RDF0` Right motor moving forward from moving speed
+- `RIB0` Right motor moving backward from stationary speed
+- `RDB0` Right motor moving backward from moving speed
 
 #### PWM factor
 
