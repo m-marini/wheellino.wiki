@@ -237,7 +237,7 @@ vr
 The robot replies with
 
 ```
-// vr 0.8.0
+// vr 0.10.0
 
 ```
 
