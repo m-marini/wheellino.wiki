@@ -148,6 +148,22 @@ Defaults:
 cs 300
 ```
 
+## ch - Configuration of head servo
+
+```
+ch <min_direction> <max_directon>
+```
+Configures the limits of head rotation
+
+The `min_direction` and `max_direction` should be in -90 ... 90 range.
+
+they express the minimum and maximum rotation of head (DEG)
+
+Defaults:
+```
+ch -90 90
+```
+
 ## ci - Configuration of intervals
 
 ```
@@ -226,4 +242,4 @@ The robot replies with
 ```
 
 ---
-_Release 0.8.0_
+_Release 0.10.0_
