@@ -27,6 +27,21 @@ sc 0
 ```
 Moves the proximity to the ahead
 
+## go - Go to position
+
+```
+mv <X> <Y>
+```
+Moves the robot to a specific position
+
+The position is expressed in x, y pulses relative to the offset position (the initial position of robot).
+
+E.g.
+```
+go 0 10
+```
+Moves the robot to position (0, 10)
+
 ## mv - Move the robot
 
 ```
@@ -237,9 +252,9 @@ vr
 The robot replies with
 
 ```
-// vr 0.10.0
+// vr 0.11.0
 
 ```
 
 ---
-_Release 0.10.0_
+_Release 0.11.0_
