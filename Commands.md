@@ -112,10 +112,10 @@ fl 20000 20000
 fr 20000 20000
 ```
 
-## cc - Configuration of motion controller
+## cm - Configuration of motion controller
 
 ```
-cc <minRotRange> <maxRotRange> <maxRotPps> <maxSpeed> <haltDistance> <decelerateDistance>
+cm <minRotRange> <maxRotRange> <maxRotPps> <maxSpeed> <haltDistance> <decelerateDistance>
 ```
 Configures the motion controller.
 
@@ -133,7 +133,7 @@ The value of `decelerateDistance` expresses the distance from target position (p
 
 Default:
 ```
-cc 3 30 10 60 20 
+cm 3 30 10 60 20 200
 ```
 
 ## cs - Configuration of motion sensors
