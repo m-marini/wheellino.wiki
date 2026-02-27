@@ -27,18 +27,33 @@ sc 0
 ```
 Moves the proximity to the ahead
 
-## go - Go to position
+## fw - Go forward to position
 
 ```
-go <X> <Y>
+fw <X> <Y>
 ```
-Moves the robot to a specific position
+Moves forward the robot to a specific position
 
 The position is expressed in x, y pulses relative to the offset position (the initial position of robot).
 
 E.g.
 ```
-go 0 10
+fw 0 10
+```
+Moves the robot to position (0, 10)
+
+## bw - Go backward to position
+
+```
+bw <X> <Y>
+```
+Moves backward the robot to a specific position
+
+The position is expressed in x, y pulses relative to the offset position (the initial position of robot).
+
+E.g.
+```
+bw 0 10
 ```
 Moves the robot to position (0, 10)
 
