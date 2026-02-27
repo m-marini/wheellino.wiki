@@ -30,7 +30,7 @@ Moves the proximity to the ahead
 ## go - Go to position
 
 ```
-mv <X> <Y>
+go <X> <Y>
 ```
 Moves the robot to a specific position
 
@@ -42,35 +42,20 @@ go 0 10
 ```
 Moves the robot to position (0, 10)
 
-## mv - Move the robot
+## ro - Rotate the robot
 
 ```
-mv <DEG> <PPS>
+ro <DEG>
 ```
-Moves the robot to a specific direction with a specific speed
+Rotate the robot to a specific direction
 
 The direction is expressed in degree to the right side relative to the offset direction (the initial direction of robot).
-The speed is expressed in pulse per seconds of speed sensors, limited up to the maximum of 60 pps.
-
-A positive speed moves the robot forward in the specified direction.
-
-A negative speed moves the robot backwards from the specified direction.
-
-A zero speed rotates the robot in the specified direction.
 
 E.g.
 ```
-mv 0 10
+ro 90
 ```
-Moves the robot forward to 0 DEG at 10 pps
-```
-mv 90 0
-```
-Rotates the robot to 0 DEG.
-```
-mv -180 -5
-```
-Moves the robot backward the -180 DEG direction at 5 pps
+Rotates the robot to 90 DEG.
 
 ## rs - Reset the robot
 
