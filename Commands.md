@@ -115,7 +115,7 @@ fr 20000 20000
 ## cc - Configuration of motion controller
 
 ```
-cc <minRotRange> <maxRotRange> <maxRotPps>
+cc <minRotRange> <maxRotRange> <maxRotPps> <maxSpeed> <haltDistance> <decelerateDistance>
 ```
 Configures the motion controller.
 
@@ -125,9 +125,15 @@ The value of `maxRotRange` should be in range 0 ... 180, it expresses the direct
 
 The value of `maxRotPos` should be in range 1 ... 20, it expresses the maximum motor speed (pps) during rotation.
 
+The value of `maxSpeed` should be in range 1 ... 60, it expresses the maximum motor speed (pps) during movement.
+
+The value of `haltDistance` expresses the minimum distance from target position (pulses) to stop the movement.
+
+The value of `decelerateDistance` expresses the distance from target position (pulses) to decelerate the movement.
+
 Default:
 ```
-cc 3 30 10
+cc 3 30 10 60 20 
 ```
 
 ## cs - Configuration of motion sensors
