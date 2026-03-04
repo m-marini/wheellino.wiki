@@ -1,32 +1,10 @@
 The motor controller provides voltage supply to the motor to keep the speed at desired value.
 
-
-By measuring the speed for a given voltage output we obtain the function shown in the figure.
-
-![Speed by voltage](Speed-by-power.png)
-
-We can see that starting from a stationary robot, by increasing the voltage, the robot moves only when the power exceeds the $V_1$ threshold and overcomes stiction up to the maximum speed $\omega_2$ corresponding to the maximum voltage $V_X$.
-
-On the other hand, when we start from the moving robot and decrease the voltage, the robot stops when the voltage drops below the $V_0$ threshold due to the effect of dynamic friction.
-
-So we have to distinguish two engine control situations.
-
-### Stationary robot
-
-When the robot is stopped, the voltage to be delivered must overcome the stiction, therefore it must be greater than $V_1$.
-
-### Moving robot
-
-When the robot is moving, the voltage to be delivered must overcome the dinamic friction, therefore it must be greater than $V_0$.
-
 ### TCS - Traction Control System
 
-The power control takes place with a feedback system from the measured speed.
+The power control takes place with a feedback system from the motion sensor pulses.
 
-The real voltage applied $V$ is composed by two factors:
-
-- the feedback voltage $f(x(t), \omega(t)$ 
-- the theoretical voltage $v(x(t))$.
+The real voltage applied $V$ is dynamically adapted.
 
 #### ASR (Anti-slip Regulation)
 
