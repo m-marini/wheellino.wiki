@@ -222,8 +222,8 @@ The robot replies  with current configuration parameters
   "maxSpeed": 60,
   "haltDistance": 20,
   "decelerateDistance": 200,
-  "minHeadDirection": -90,
-  "maxheadDirecton": 90,
+  "minHeadDir": -90,
+  "maxheadDir": 90,
   "sendInterval": 500,
   "scanInterval": 1000
 },
