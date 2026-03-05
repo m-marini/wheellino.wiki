@@ -45,9 +45,9 @@ the $\mu$ traction regulation parameter is updated with EMA (Exponential Moving 
 
 $\mu_{i+1} = (100-\lambda) \cdot \mu_i + \lambda \cdot \Delta T_i \cdot pwm(i)$
 
-- $\lambda$ - the EMA factor (0-100) 0 = no update, constant $\mu$, 100 = no average applied, only last computed value applied
+- $\lambda$ - the EMA factor (0-100) 0 = no update - constant $\mu$, 100 = no average applied - only last computed value applied
 
-Then new $pwm$ is applyid
+Then new $pwm$ is applied
 
 $pwm(i+1) = \frac{\mu_{i+1}}{T_i}$
 
