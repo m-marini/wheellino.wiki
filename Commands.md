@@ -209,8 +209,25 @@ qc
 
 The robot replies  with current configuration parameters
 
-```
-// ...
+```json
+{
+  "asr": 200,
+  "lambdaFactor": 10,
+  "maxPulseInterval": 200,
+  "delayedInterval": 10,
+  "tau": 300,
+  "minRotRange": 3,
+  "maxRotRange": 30,
+  "maxRotPps": 10,
+  "maxSpeed": 60,
+  "haltDistance": 20,
+  "decelerateDistance": 200,
+  "minHeadDirection": -90,
+  "maxheadDirecton": 90,
+  "sendInterval": 500,
+  "scanInterval": 1000
+},
+
 ```
 
 
