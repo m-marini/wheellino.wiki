@@ -79,6 +79,9 @@ Then new $pwm$ is applied
 $pwm(i+1) = \frac{\mu_{i+1}}{T_i}$
 
 If no pulse is received within the idle time interval $T_{idle}$, the engine is assumed to be off and traction control resumes from start.
+The idle time interval $T_{idle}$ determines also the minimum controlled speed $V_0$
+
+$V_0 = \frac{1000}{T_{idle}}$
 
 ## Default TCS parameters
 
