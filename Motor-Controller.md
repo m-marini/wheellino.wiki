@@ -89,7 +89,7 @@ The default TCS parameters are set at startup and can be changed with comnfigura
 
 - $asr$ = 200 $s^{-1}$
 - $\lambda$ = 10
-- $T_{idle}$ = 1000  ms
+- $T_{idle}$ = 200ms corresponding $V_0$ = 5 pps
 - $T_{delayed}$ = 10 ms
 
 ---
