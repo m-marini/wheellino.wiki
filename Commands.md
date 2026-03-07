@@ -79,7 +79,7 @@ rs
 ```
 Resets the robot setting the offset direction to the current robot direction
 
-## cf Configure
+## cf - Configure
 
 ```
 cf <jsonConfig>
