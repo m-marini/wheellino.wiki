@@ -34,17 +34,13 @@ The controller implements:
 
 ### 3.1 Expected pulse period
 
-\[
-\tau = \frac{1000}{V}
-\]
+$\tau = \frac{1000}{V}$
 
 ---
 
 ### 3.2 PWM computation
 
-\[
-PWM = \frac{\mu}{\Delta T}
-\]
+$PWM = \frac{\mu}{\Delta T}$
 
 Where:
 
@@ -55,9 +51,7 @@ Where:
 
 ### 3.3 Initial condition
 
-\[
-\mu_0 = 1400
-\]
+$\mu_0 = 1400$
 
 ---
 
@@ -65,9 +59,7 @@ Where:
 
 PWM slew rate is limited to avoid excessive acceleration.
 
-\[
-|\Delta PWM| \le \frac{ASR \cdot \Delta t}{ASR_s}
-\]
+$|\Delta PWM| \le \frac{ASR \cdot \Delta t}{ASR_s}$
 
 Where:
 
@@ -117,18 +109,15 @@ Activated after first valid encoder interval is measured.
 
 On each encoder pulse:
 
-\[
-\Delta T_i = T_i - T_{i-1}
-\]
+$\Delta T_i = T_i - T_{i-1}$
 
 ---
 
-### 6.2 Adaptive parameter update (EMA)
+### 6.2 Adaptive parameter update (EMA Exponential Moving Average)
 
-\[
-\mu_{i+1} =
+$\mu_{i+1} =
 \frac{(100 - \lambda)\mu_i + \lambda (\Delta T_i \cdot PWM_i)}{100}
-\]
+$
 
 Where:
 
@@ -141,9 +130,7 @@ Where:
 
 ### 6.3 PWM update
 
-\[
-PWM_{i+1} = \frac{\mu_{i+1}}{\Delta T_i}
-\]
+$PWM_{i+1} = \frac{\mu_{i+1}}{\Delta T_i}$
 
 ---
 
@@ -153,9 +140,7 @@ PWM_{i+1} = \frac{\mu_{i+1}}{\Delta T_i}
 
 If:
 
-\[
-t - T_n > \tau
-\]
+$t - T_n > \tau$
 
 then system assumes degraded speed condition.
 
@@ -164,18 +149,13 @@ During timeout:
 - μ is continuously updated using last known PWM
 - ΔT is replaced by elapsed time since last pulse
 
-\[
-\Delta T_{timeout} = t - T_n
-\]
+$\Delta T_{timeout} = t - T_n$
 
-\[
-\mu_{i+1} =
+$\mu_{i+1} =
 \frac{(100 - \lambda)\mu_i + \lambda (\Delta T_{timeout} \cdot PWM_i)}{100}
-\]
+$
 
-\[
-PWM_{i+1} = \frac{\mu_{i+1}}{\Delta T_{timeout}}
-\]
+$PWM_{i+1} = \frac{\mu_{i+1}}{\Delta T_{timeout}}$
 
 ---
 
@@ -183,9 +163,7 @@ PWM_{i+1} = \frac{\mu_{i+1}}{\Delta T_{timeout}}
 
 If:
 
-\[
-t - T_n > T_{idle}
-\]
+$t - T_n > T_{idle}$
 
 then:
 
@@ -195,9 +173,7 @@ then:
 
 Below V₀ the system transitions to open-loop or idle mode due to insufficient feedback resolution.
 
-\[
-V_0 = \frac{1000}{T_{idle}}
-\]
+$V_0 = \frac{1000}{T_{idle}}$
 
 ---
 
