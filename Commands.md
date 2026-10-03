@@ -1,206 +1,155 @@
+# Wheelly Robot Commands
+
 ## ha - Halt
-
-```
-ha
-```
-Halts the robot
-
-## sc - Move the proximity sensor
-
-```
-sc <DEG>
-```
-Moves the proximity sensor to a specified direction
-The direction is expressed in degrees to the right side of robot relative the frontal direction.
-
-E.g.
-```
-sc -90
-```
-Moves the proximity sensor to left side
-```
-sc 90
-```
-Moves the proximity sensor to right side
-```
-sc 0
-```
-Moves the proximity to the ahead
-
-## fw - Go forward to position
-
-```
-fw <X> <Y>
-```
-Moves forward the robot to a specific position
-
-The position is expressed in x, y pulses relative to the offset position (the initial position of robot).
-
-E.g.
-```
-fw 0 10
-```
-Moves the robot to position (0, 10)
-
-## bw - Go backward to position
-
-```
-bw <X> <Y>
-```
-Moves backward the robot to a specific position
-
-The position is expressed in x, y pulses relative to the offset position (the initial position of robot).
-
-E.g.
-```
-bw 0 10
-```
-Moves the robot to position (0, 10)
-
-## ro - Rotate the robot
-
-```
-ro <DEG>
-```
-Rotate the robot to a specific direction
-
-The direction is expressed in degree to the right side relative to the offset direction (the initial direction of robot).
-
-E.g.
-```
-ro 90
-```
-Rotates the robot to 90 DEG.
-
-## rs - Reset the robot
-
-```
-rs
-```
-Resets the robot setting the offset direction to the current robot direction
-
-## cf - Configure
-
-```
-cf <jsonConfig>
-```
-
-Configures the robot.
-
-See [Motor Controller](https://github.com/m-marini/wheellino/wiki/Motor-Controller), [Motor Sensor](https://github.com/m-marini/wheellino/wiki/Motor-Sensor)
-
-`jsonConfig` has the json configuration parameters.
-
-```json
-{
-  "asr": 200,
-  "lambdaFactor": 10,
-  "maxPulseInterval": 200,
-  "delayedInterval": 10,
-  "tau": 300,
-  "minRotRange": 3,
-  "maxRotRange": 30,
-  "maxRotPps": 10,
-  "maxSpeed": 60,
-  "haltDistance": 20,
-  "decelerateDistance": 200,
-  "minHeadDir": -90,
-  "maxHeadDir": 90,
-  "sendInterval": 500,
-  "scanInterval": 1000
-}
-```
-
-- `asr` is the Anti-slip regulation parameter, it should be in range 0 ... 16383 (default 200 U/s)
-- `lambdaFactor` is the EMA (exponetial moving average) for the pwm factor, it should be in range 0 ... 100 (default 10 %)
-- `minRotRange` is the threshold of direction difference under wich the robot does not turn, it should be in range 0 ... 180 DEG.
-- `maxRotRange` is the direction difference above which the robot turn to the maximum angular speed, it should be in range 0 ... 180 DEG.
-- `maxRotPos` is the maximum motor speed during rotation, it should be in range 1 ... 20 pps.
-- `maxSpeed` is the maximum motor speed during movement, it should be in range 1 ... 60 pps.
-- `haltDistance` is the minimum distance from target position to stop the movement it should be in range 1 ... 1000 pulses.
-- `decelerateDistance` is the distance from target position to decelerate the movement, it should be in range 1 ... 1000 pulses.
-- `tau` is the decay time factor of motor sensors low pass filters, it should be in range 1 ... 10000 ms.
-- `minHeadDir` is the minimum head rotation, it should be in range -90 .. 90 DEG.
-- `maxHeadDir` is the minimum head rotation, it should be in range -90 .. 90 DEG.
-- `send_interval` is the send status interval, it should be in range 1 ... 60000 ms.
-- `scan_interval` is the scan interval, it should be in range 1 ... 60000 ms.
-
-## qc - Query configuration
-
-```
-qc
-```
-
-The robot replies  with current configuration parameters
-
-```json
-{
-  "asr": 200,
-  "lambdaFactor": 10,
-  "maxPulseInterval": 200,
-  "delayedInterval": 10,
-  "tau": 300,
-  "minRotRange": 3,
-  "maxRotRange": 30,
-  "maxRotPps": 10,
-  "maxSpeed": 60,
-  "haltDistance": 20,
-  "decelerateDistance": 200,
-  "minHeadDir": -90,
-  "maxheadDir": 90,
-  "sendInterval": 500,
-  "scanInterval": 1000
-}
-```
-
-
-## qs - Query status
-
-```
-qs
-```
-
-The robot replies  with current status messages
-
-```
-mt ...
-px ...
-ct ...
-sv ...
-```
-
-## ck - Clock sync
-
-```
-ck <originateTimestamp >
-```
-
-The robot replies with
-
-```
-ck <originateTimestamp > <receiveTimestamp> <transmitTimestamp>
-```
-
-The `receiveTimestamp` and `transmitTimestamp` are the local robot timestamp when command received and transmitted back.
-
-By measuring the instant of receipt of the response `destinationTimestamp` it is possible to estimate the latency period due to the communication and therefore synchronize the clocks
-
-```
-latency = (destinationTimestamp - originateTimestamp - transmitTimestamp + receiveTimestamp + 1) / 2
-```
-
-## vr - Version
-
-```
-vr
-```
-
-The robot replies with
-
-```
-// vr 0.11.0
-
-```
+* **Syntax:** `ha`
+* **Description:** Instantly halts the robot and isolates motor power.
+* **Example:**
+  ```
+  ha
+  ```
 
 ---
-_Release 0.11.0_
+
+## ht - Head tracking
+* **Syntax:** `ht <d>,<x>,<y>`
+* **Description:** Dynamically steers the sensor head towards the target coordinates.
+* **Parameters:**
+  * `d` (direction): `0` = Front tracking mode (locks ahead), `1` = Rear tracking mode (optimises for reverse).
+  * `x` (targetX): Absolute X coordinate of the target (in encoder pulses - Integer).
+  * `y` (targetY): Absolute Y coordinate of the target (in encoder pulses - Integer).
+* **Protection:** If the robot is within the `antiGimbalRadius` from the target, head rotation freezes instantly to prevent violent servo oscillations.
+* **Example** (Enabling front tracking mode for target coordinates 12, -8):
+  ```
+  ht 0,12,-8
+  ```
+
+---
+
+## sc - Move proximity sensor
+* **Syntax:** `sc <DEG>`
+* **Description:** Moves the sensor head to a fixed specified angle.
+* **Parameters:**
+  * `DEG`: Angle in degrees relative to the frontal direction (from -90 to 90).
+* **Examples:**
+  ```
+  sc -90
+  sc 90
+  sc 0
+  ```
+
+---
+
+## mv - Move to target
+* **Syntax:** `mv <d>,<x>,<y>`
+* **Description:** Moves the robot towards the target coordinates along a calculated curved trajectory.
+* **Parameters:**
+  * `d` (direction): `0` = Forward travel, `1` = Backward travel.
+  * `x` (targetX): Absolute X coordinate of the movement target (in encoder pulses - Float).
+  * `y` (targetY): Absolute Y coordinate of the movement target (in encoder pulses - Float).
+* **Example** (Moving forward to target coordinates 45.2, 110.8):
+  ```
+  mv 0,45.2,110.8
+  ```
+
+---
+
+## ro - Rotate robot
+* **Syntax:** `ro <DEG>`
+* **Description:** Rotates the robot chassis to a specific absolute direction.
+* **Parameters:**
+  * `DEG`: Direction in degrees relative to the initial orientation (from 0 to 359).
+* **Example** (Rotates the robot 180 degrees to face the opposite direction):
+  ```
+  ro 180
+  ```
+
+---
+
+## rs - Reset robot
+* **Syntax:** `rs`
+* **Description:** Resets the coordinate system, setting the current robot orientation as the initial direction (zero offset).
+* **Example:**
+  ```
+  rs
+  ```
+
+---
+
+## cf - Configure
+* **Syntax:** `cf <jsonConfig>`
+* **Description:** Configures functional parameters at runtime via a JSON object.
+* **Main JSON Parameters:**
+  * `asr`: Anti-slip regulation parameter (0 ... 16383, default 200 U/s).
+  * `lambdaFactor`: EMA (exponential moving average) for the PWM factor (0 ... 100, default 10%).
+  * `maxPulseInterval` / `delayedInterval`: Pulse interval thresholds (1 ... 1000 ms).
+  * `tau`: Decay time factor for motor sensor low-pass filters (1 ... 10000 ms).
+  * `minRotRange` / `maxRotRange`: Rotation tolerance thresholds (0 ... 180 DEG).
+  * `maxRotPps` / `maxSpeed`: Maximum motor speeds during rotation and travel (pps).
+  * `haltDistance` / `decelerateDistance`: Stopping and deceleration distances (pulses).
+  * `minHeadDir` / `maxHeadDir`: Safety rotation limits for the head (-90 ... 90 DEG).
+  * `antiGimbalRadius`: Deadband threshold to freeze head rotation near the target (1 ... 1000 pulses, default 20).
+  * `sendInterval` / `scanInterval`: Telemetry transmission and scanning intervals (ms).
+* **Example:**
+  ```
+  cf {"asr":200,"lambdaFactor":10,"maxPulseInterval":200,"delayedInterval":10,"tau":300,"minRotRange":3,"maxRotRange":30,"maxRotPps":10,"maxSpeed":60,"haltDistance":20,"decelerateDistance":200,"minHeadDir":-90,"maxHeadDir":90,"antiGimbalRadius":20,"sendInterval":500,"scanInterval":1000}
+  ```
+
+---
+
+## qc - Query configuration
+* **Syntax:** `qc`
+* **Description:** Requests the active configuration parameters.
+* **Example Command:**
+  ```
+  qc
+  ```
+* **Example Response from Robot:**
+  ```
+  {"asr":200,"lambdaFactor":10,"maxPulseInterval":200,"delayedInterval":10,"tau":300,"minRotRange":3,"maxRotRange":30,"maxRotPps":10,"maxSpeed":60,"haltDistance":20,"decelerateDistance":200,"minHeadDir":-90,"maxHeadDir":90,"antiGimbalRadius":20,"sendInterval":500,"scanInterval":1000}
+  ```
+
+---
+
+## qs - Query status
+* **Syntax:** `qs`
+* **Description:** Requests live telemetry data from the sensors.
+* **Example Command:**
+  ```
+  qs
+  ```
+* **Example Response from Robot:**
+  ```
+  mt 120,120,12,14
+  px 45,120
+  ct 0,0,1,0,0,0
+  sv 0,12,45
+  ```
+
+---
+
+## ck - Clock sync
+* **Syntax:** `ck <originateTimestamp>`
+* **Description:** Synchronises clocks between the host server and the robot controller.
+* **Host Latency Calculation:** `latency = (destinationTimestamp - originateTimestamp - transmitTimestamp + receiveTimestamp + 1) / 2`
+* **Example Command** (Host sends its current timestamp):
+  ```
+  ck 1718234500
+  ```
+* **Example Response from Robot:**
+  ```
+  ck 1718234500,1718234502,1718234503
+  ```
+
+---
+
+## vr - Version
+* **Syntax:** `vr`
+* **Description:** Requests the active firmware version.
+* **Example Command:**
+  ```
+  vr
+  ```
+* **Example Response from Robot:**
+  ```
+  vr 0.12.0
+  ```
