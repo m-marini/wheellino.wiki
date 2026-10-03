@@ -1,6 +1,6 @@
 # Wheelly
 
-**Current version: 0.12.0**
+**Release: 0.12.0**
 
 Wheelly is a wheeled mobile robot.
 
