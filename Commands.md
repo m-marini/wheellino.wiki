@@ -1,5 +1,7 @@
 # Wheelly Robot Commands
 
+**Release: 0.12.0**
+
 ## ha - Halt
 * **Syntax:** `ha`
 * **Description:** Instantly halts the robot and isolates motor power.
