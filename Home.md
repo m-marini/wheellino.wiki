@@ -1,10 +1,6 @@
 # Wheelly
 
-![License: MIT](https://shields.io)
-
 **Current version: 0.12.0**
-
-![Wheelly](Wheelly32-1.jpg)
 
 Wheelly is a wheeled mobile robot.
 
@@ -42,3 +38,6 @@ The ESP32 camera module also connects via WiFi to the MQTT server.
 * **Hardware controller project wiki:** [Wheellino wiki](https://github.com) (The dedicated hardware controller board configuration for Wheelly)
 * **Camera proxy code:** [Wheellycam](https://github.com)
 * **Wheelly java app:** [Wheellyj](https://github.com)
+
+![Wheelly](Wheelly32-1.jpg)
+
